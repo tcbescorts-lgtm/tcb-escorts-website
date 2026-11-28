@@ -404,7 +404,10 @@
   "faq.h2": "Common Questions",
   "finalcta.tag": "Get Started",
   "finalcta.h2": "Moving an Oversize Load?",
-  "finalcta.sub": "Send us your route, dimensions and travel date, and we will confirm your escort positions."
+  "finalcta.sub": "Send us your route, dimensions and travel date, and we will confirm your escort positions.",
+  "video.tag": "See Us in Action",
+  "video.h2": "TCB Escorts on the Road",
+  "video.sub": "A short look at our pilot cars, our team and how we keep oversize loads moving safely.",
 });
   Object.assign(DICT.es, {
   "nav.blog": "Blog",
@@ -495,7 +498,10 @@
   "faq.h2": "Preguntas Frecuentes",
   "finalcta.tag": "Comience Aquí",
   "finalcta.h2": "¿Va a Mover una Carga Sobredimensionada?",
-  "finalcta.sub": "Envíenos su ruta, dimensiones y fecha de viaje, y confirmaremos sus posiciones de escolta."
+  "finalcta.sub": "Envíenos su ruta, dimensiones y fecha de viaje, y confirmaremos sus posiciones de escolta.",
+  "video.tag": "Véanos en Acción",
+  "video.h2": "TCB Escorts en la Carretera",
+  "video.sub": "Un breve vistazo a nuestros vehículos piloto, nuestro equipo y cómo mantenemos las cargas sobredimensionadas en movimiento seguro.",
 });
   /* TCB-OVERRIDES-END */
 

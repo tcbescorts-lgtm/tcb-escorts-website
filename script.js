@@ -412,3 +412,21 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("load", update);
   update();
 })();
+
+// Highlight video: swap the thumbnail for the YouTube player (privacy-enhanced domain) when it is pressed
+(function () {
+  document.querySelectorAll(".video-facade[data-yt]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-yt");
+      if (!/^[\w-]{11}$/.test(id || "")) return;
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
+      f.title = btn.getAttribute("aria-label") || "Video";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      btn.replaceWith(f);
+      f.focus();
+    });
+  });
+})();
