@@ -10,7 +10,39 @@ document.addEventListener("DOMContentLoaded", function () {
   var nav = document.querySelector(".main-nav");
   var scrim = document.querySelector(".nav-scrim");
 
+  /* Dropdown menus (Services, About, Service Area) */
+  var dropItems = document.querySelectorAll(".main-nav .has-dropdown");
+  function closeDropdowns(except) {
+    dropItems.forEach(function (item) {
+      if (item === except) return;
+      item.classList.remove("open");
+      var b = item.querySelector(".nav-sub-toggle");
+      if (b) b.setAttribute("aria-expanded", "false");
+    });
+  }
+  dropItems.forEach(function (item) {
+    var btn = item.querySelector(".nav-sub-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var willOpen = !item.classList.contains("open");
+      closeDropdowns(item);
+      item.classList.toggle("open", willOpen);
+      btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".has-dropdown")) closeDropdowns();
+  });
+  /* Pointing at one menu closes any other that was opened by click or keyboard */
+  dropItems.forEach(function (item) {
+    item.addEventListener("mouseenter", function () {
+      if (window.innerWidth > 992) closeDropdowns(item);
+    });
+  });
+
   function closeNav() {
+    closeDropdowns();
     if (nav) nav.classList.remove("open");
     if (scrim) scrim.classList.remove("open");
     if (toggle) toggle.setAttribute("aria-expanded", "false");
@@ -26,6 +58,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* Escape closes the open menu and returns focus to the menu button */
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      var openDrop = document.querySelector(".main-nav .has-dropdown.open");
+      if (openDrop) {
+        closeDropdowns();
+        var t = openDrop.querySelector(".nav-sub-toggle");
+        if (t) t.focus();
+        return;
+      }
+    }
     if (e.key === "Escape" && nav && nav.classList.contains("open")) {
       closeNav();
       if (toggle) toggle.focus();
@@ -202,7 +243,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var section = path === "/" ? "/" : "/" + path.split("/")[1];
   if (/^\/blog-/.test(section) || section === "/resources") section = "/blog";
   if (/^\/service-(?!area$)/.test(section)) section = "/services";
-  document.querySelectorAll(".main-nav a").forEach(function (link) {
+  document.querySelectorAll(".main-nav > a, .main-nav .nav-item > a").forEach(function (link) {
     var href = (link.getAttribute("href") || "").split("#")[0].split("?")[0];
     if (href === section) {
       link.classList.add("active");
@@ -379,18 +420,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-/* Mobile action bar: Call / Text / Quote, shown on small screens only */
-(function () {
-  if (document.querySelector(".mobile-bar")) return;
-  var pre = "";
-  var bar = document.createElement("div");
-  bar.className = "mobile-bar";
-  bar.innerHTML =
-    '<a class="mobile-bar-call" href="tel:+16016339096">Call Dispatch</a>' +
-    '<a class="mobile-bar-text" href="sms:6016339096?body=Hi%2C%20TCB%20Escorts%20can%20you%20tell%20me%20more%20about%20this%3F">Text Us</a>' +
-    '<a class="mobile-bar-quote" href="' + pre + '/contact#quote">Get a Quote</a>';
-  document.body.appendChild(bar);
-})();
 
 /* Adaptive header: white while over dark areas (hero, dark bands, footer);
    turns gray with white text while over white/light sections. */
@@ -449,3 +478,25 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 })();
+
+/* Arriving on a link like /services#chase: once fonts and images have
+   loaded, settle the section just below the sticky header again (late text
+   reflow above can push it under the header on phones). Skipped if the
+   visitor has already scrolled well away from it. */
+window.addEventListener("load", function () {
+  var id = decodeURIComponent((window.location.hash || "").slice(1));
+  if (!id) return;
+  var target = document.getElementById(id);
+  if (!target) return;
+  var settle = function () {
+    var top = target.getBoundingClientRect().top;
+    if (top < -250 || top > 250) return;
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    target.scrollIntoView({ block: "start" });
+    root.style.scrollBehavior = prev;
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(settle, 600); });
+  else setTimeout(settle, 600);
+});

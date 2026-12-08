@@ -3184,7 +3184,7 @@ body.nav-open { overflow: hidden; }
   font-family: var(--font-head);
   font-size: clamp(2.6rem, 1.5rem + 4.6vw, 5rem);
   font-weight: 800;
-  font-style: italic;
+  font-style: normal;
   line-height: 0.98;
   letter-spacing: 0.005em;
   text-transform: uppercase;
@@ -3320,3 +3320,85 @@ body.nav-open { overflow: hidden; }
 .cta-band .btn-primary { background: var(--white); color: var(--red-dark); border-color: var(--white); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); }
 .cta-band .btn-primary:hover { background: var(--paper); color: var(--red-darker); border-color: var(--paper); }
 .cta-band .btn-primary:focus-visible { outline-color: var(--white); }
+
+/* =========================================================================
+   Round 15: dropdown menus, wider tab spacing, phones keep only the
+   text bubble (no pinned bottom bar).
+   ========================================================================= */
+.nav-item { position: relative; display: flex; align-items: center; }
+.nav-sub-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 44px; padding: 0; margin: 0;
+  background: none; border: 0; border-radius: var(--radius-sm);
+  color: inherit; cursor: pointer;
+}
+.nav-sub-toggle svg { transition: transform 0.2s var(--ease); }
+.has-dropdown.open > .nav-sub-toggle svg { transform: rotate(180deg); }
+.nav-sub-toggle:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+@media (min-width: 993px) {
+  .main-nav { gap: clamp(16px, 1.8vw, 28px); }
+  .nav-item > .nav-sub-toggle { color: #3f444d; margin-left: 2px; }
+  .site-header.is-gray .nav-item > .nav-sub-toggle { color: inherit; }
+  .has-dropdown:hover > .nav-sub-toggle svg { transform: rotate(180deg); }
+  .nav-dropdown {
+    position: absolute; top: 100%; left: -18px; z-index: 1000;
+    min-width: 250px; padding: var(--s-2) 0;
+    background: var(--white);
+    border: 1px solid var(--surface-line); border-top: 3px solid var(--red);
+    border-radius: 0 0 var(--radius) var(--radius);
+    box-shadow: 0 14px 32px rgba(24, 26, 31, 0.16);
+    opacity: 0; visibility: hidden; transform: translateY(6px);
+    transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), visibility 0s linear 0.18s;
+  }
+  /* invisible bridge so the menu does not close while the pointer moves down */
+  .nav-dropdown::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+  .has-dropdown:hover > .nav-dropdown,
+  .nav-dropdown:focus-within,
+  .has-dropdown.open > .nav-dropdown {
+    opacity: 1; visibility: visible; transform: none;
+    transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), visibility 0s;
+  }
+  .site-header .main-nav .nav-dropdown a,
+  .site-header.is-gray .main-nav .nav-dropdown a {
+    display: flex; align-items: center; min-height: 44px;
+    padding: 10px 20px;
+    font-size: 0.86rem; letter-spacing: 0.04em;
+    color: var(--ink); white-space: nowrap;
+  }
+  .main-nav .nav-dropdown a::after { display: none; }
+  .site-header .main-nav .nav-dropdown a:hover,
+  .site-header .main-nav .nav-dropdown a:focus-visible { background: var(--paper); color: var(--red-text); }
+}
+@media (min-width: 993px) and (max-width: 1199px) {
+  .main-nav { gap: 14px; }
+  .nav-sub-toggle { width: 20px; }
+}
+
+/* Phone and tablet drawer: each dropdown expands in place */
+@media (max-width: 992px) {
+  .main-nav .nav-item {
+    display: grid; grid-template-columns: 1fr 48px; align-items: center;
+    width: 100%; border-bottom: 1px solid var(--surface-line);
+  }
+  .main-nav .nav-item > a { border-bottom: 0; }
+  .nav-sub-toggle { width: 48px; height: 48px; color: var(--ink); }
+  .nav-sub-toggle svg { width: 16px; height: 16px; }
+  .nav-dropdown { grid-column: 1 / -1; display: none; padding: 0 0 var(--s-2) var(--s-4); }
+  .has-dropdown.open > .nav-dropdown { display: block; }
+  .main-nav .nav-dropdown a {
+    border-bottom: 0; min-height: 44px; padding: 11px var(--s-2);
+    font-size: 0.88rem; color: var(--ink-soft);
+  }
+}
+
+/* Phones: no pinned bottom bar; the red text bubble stays */
+.mobile-bar { display: none !important; }
+@media (max-width: 768px) {
+  body { padding-bottom: 0; }
+  .floating-sms { display: flex; right: 16px; bottom: 16px; width: 56px; height: 56px; }
+}
+
+/* Menu links to a section land below the sticky header, not under it */
+section[id] { scroll-margin-top: 112px; }
+@media (max-width: 992px) { section[id] { scroll-margin-top: 72px; } }
