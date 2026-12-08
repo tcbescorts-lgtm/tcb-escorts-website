@@ -25,7 +25,9 @@
   --line-soft: rgba(255, 255, 255, 0.07);
 
   /* Single accent - original brand red, sampled from the logo */
-  --red: #ed1f2b;
+  --red: #d81b26; /* was #ed1f2b (4.34:1 with white); #d81b26 is 5.0:1 */
+  --red-logo: #ed1f2b; /* exact logo red, decorative use only */
+  --red-on-dark: #ff9ca1; /* small red text on charcoal, 6.5:1 */
   --red-dark: #b8121c;
   --red-darker: #8c0e15;
 
@@ -2882,3 +2884,14 @@ body.nav-open { overflow: hidden; }
 .marquee-toggle { position: absolute; right: 12px; top: -44px; z-index: 2; font: 600 0.75rem/1 var(--font-head); letter-spacing: 0.06em;
   text-transform: uppercase; padding: 10px 14px; min-height: 36px; background: #ffffff; color: #3f444d; border: 1px solid #cfd3d9; border-radius: var(--radius-sm); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .marquee-toggle { display: none; } }
+
+/* F: small red text on dark backgrounds */
+.page-hero .breadcrumb, .page-hero .breadcrumb a, .bg-deep .section-tag, .cta-band .section-tag, .cert-strip .section-tag,
+.page-hero .section-tag, .site-footer .footer-tagline { color: var(--red-on-dark); }
+/* Links inside sentences are underlined, not only colored */
+.form-note a, .sub-note a, .faq-a a, .legal-doc p a, .service-card p a { text-decoration: underline; text-underline-offset: 2px; }
+.form-card .form-title { font-size: 1.35rem; margin-bottom: 8px; }
+/* Footer small text on charcoal: 4.2:1 -> 6.3:1; footer button keeps white text */
+.site-footer .footer-brand p, .site-footer .footer-brand address, .site-footer .footer-bottom,
+.site-footer .footer-legal-links a { color: rgba(255, 255, 255, 0.76); }
+.site-footer .btn-primary, .site-footer .btn-primary:hover { color: #ffffff; }
