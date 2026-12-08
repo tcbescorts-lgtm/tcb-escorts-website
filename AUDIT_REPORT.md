@@ -29,7 +29,41 @@ Limits: this session's network blocks outside sites, so the external links (Ever
 
 Scores are Performance / Accessibility / Best Practices / SEO. LCP is Largest Contentful Paint, CLS is Cumulative Layout Shift.
 
-<!-- SCORES-TABLE -->
+Before = live site (commit aa7be26). After = this branch. Blog posts moved from `/blog-slug` to `/blog/slug`; the Blog index was `/resources`.
+
+| Page | Mobile before | Mobile after | Mobile LCP | Desktop before | Desktop after | Desktop CLS | Mobile weight KB |
+|---|---|---|---|---|---|---|---|
+| `/` | 84/95/96/100 | 96/100/96/100 | 4.3 s to 2.8 s | 94/95/96/100 | 100/100/96/100 | 0.129 to 0 | 788 to 436 |
+| `/services` | 96/95/100/100 | 95/100/100/100 | 2.6 s to 2.9 s | 90/95/100/100 | 100/100/100/100 | 0.184 to 0 | 586 to 522 |
+| `/services/lead-pilot-car` | new page | 97/100/100/100 | 2.6 s | new page | 100/100/100/100 | 0 | 307 |
+| `/services/chase-pilot-car` | new page | 96/100/100/100 | 2.9 s | new page | 100/100/100/100 | 0 | 341 |
+| `/services/high-pole-pilot-car` | new page | 97/100/100/100 | 2.6 s | new page | 100/100/100/100 | 0 | 319 |
+| `/services/steer-escort` | new page | 96/100/100/100 | 2.7 s | new page | 100/100/100/100 | 0 | 327 |
+| `/services/route-survey` | new page | 96/100/100/100 | 2.8 s | new page | 100/100/100/100 | 0 | 331 |
+| `/service-area` | 97/95/100/100 | 96/100/100/100 | 2.5 s to 2.8 s | 99/95/100/100 | 100/100/100/100 | 0.048 to 0 | 453 to 402 |
+| `/about` | 98/95/100/100 | 98/100/100/100 | 2.3 s to 2.4 s | 99/95/100/100 | 100/100/100/100 | 0.073 to 0 | 391 to 326 |
+| `/credentials-insurance` | new page | 96/100/100/100 | 2.9 s | new page | 100/100/100/100 | 0 | 338 |
+| `/contact` | 98/92/100/100 | 98/100/100/100 | 2.3 s to 2.4 s | 91/92/100/100 | 100/100/100/100 | 0.187 to 0 | 310 to 258 |
+| `/careers` | 99/95/100/100 | 98/100/100/100 | 2.0 s to 2.4 s | 91/95/100/100 | 100/100/100/100 | 0.184 to 0 | 305 to 253 |
+| `/blog` | 99/95/100/100 | 98/100/100/100 | 2.1 s to 2.3 s | 97/95/100/100 | 100/100/100/100 | 0.112 to 0 | 305 to 253 |
+| `/blog/high-pole-pilot-car` | 98/95/100/100 | 97/100/100/100 | 2.2 s to 2.6 s | 100/95/100/100 | 100/100/100/100 | 0.039 to 0 | 328 to 276 |
+| `/blog/how-to-hire-a-pilot-car-company` | 95/95/100/100 | 94/100/100/100 | 2.8 s to 3.1 s | 100/95/100/100 | 100/100/100/100 | 0.048 to 0 | 425 to 373 |
+| `/blog/lead-vs-chase-pilot-car` | 96/95/100/100 | 96/100/100/100 | 2.6 s to 2.9 s | 100/95/100/100 | 100/100/100/100 | 0.048 to 0 | 390 to 338 |
+| `/blog/pilot-car-faq` | 91/95/100/100 | 92/100/100/100 | 3.1 s to 3.4 s | 92/95/100/100 | 100/100/100/100 | 0.181 to 0 | 460 to 407 |
+| `/blog/pilot-car-requirements-certification-and-insurance` | 94/95/100/100 | 94/100/100/100 | 2.6 s to 3.0 s | 100/95/100/100 | 100/100/100/100 | 0.048 to 0 | 390 to 337 |
+| `/blog/pilot-car-route-planning-and-road-safety` | 95/95/100/100 | 95/100/100/100 | 2.8 s to 3.0 s | 100/95/100/100 | 100/100/100/100 | 0.048 to 0 | 418 to 366 |
+| `/blog/steer-escort-vehicle` | 96/95/100/100 | 95/100/100/100 | 2.6 s to 3.0 s | 92/95/100/100 | 100/100/100/100 | 0.181 to 0 | 410 to 357 |
+| `/blog/what-is-a-pilot-car` | 98/95/100/100 | 96/100/100/100 | 2.3 s to 2.7 s | 100/95/100/100 | 100/100/100/100 | 0.039 to 0 | 357 to 305 |
+| `/blog/when-is-a-pilot-car-required` | 92/95/100/100 | 90/100/100/100 | 3.2 s to 3.6 s | 92/95/100/100 | 100/100/100/100 | 0.181 to 0 | 530 to 478 |
+| `/blog/why-pilot-cars-are-important` | 97/95/100/100 | 96/100/100/100 | 2.5 s to 2.8 s | 92/95/100/100 | 100/100/100/100 | 0.178 to 0 | 384 to 331 |
+| `/booking-policy` | 99/95/100/69 | 98/100/100/69 | 2.1 s to 2.3 s | 100/95/100/69 | 100/100/100/69 | 0.046 to 0 | 302 to 251 |
+| `/terms` | 99/95/100/69 | 99/100/100/69 | 2.0 s to 2.3 s | 100/95/100/69 | 100/100/100/69 | 0.033 to 0 | 304 to 253 |
+| `/privacy` | 98/95/100/69 | 97/100/100/69 | 2.2 s to 2.5 s | 100/95/100/69 | 100/100/100/69 | 0.032 to 0 | 308 to 244 |
+| `/cookie-policy` | 99/95/100/69 | 98/100/100/69 | 2.1 s to 2.5 s | 100/95/100/69 | 100/100/100/69 | 0.031 to 0 | 303 to 251 |
+
+**What improved:** Accessibility is 100 on every page (was 92 to 95). Desktop layout shift is 0 on every page (was up to 0.187), and desktop Performance is 100 everywhere. The homepage on mobile went from 84 to 96, with largest paint 4.3 s to 2.8 s and weight 788 KB to 436 KB. Every page is about 50 KB lighter.
+
+**What got slightly worse:** on mobile, largest paint on text pages is 0.1 to 0.4 s slower and some Performance scores dropped 1 to 2 points (all still 90 or above). This is most likely the two self-hosted font files (69 KB together) that are now preloaded and compete with the page on Lighthouse's simulated slow phone connection. It is logged as I7 with a fix to try.
 
 Notes:
 - Legal pages score lower on SEO both before and after on purpose: they carry `noindex`, which Lighthouse counts as "blocked from indexing".
@@ -50,6 +84,7 @@ Status: Fixed (commit on branch), Partly, Open (needs owner input or later phase
 | I3 | P1 | All | All | `--red: #ed1f2b` | Lighthouse color-contrast: white on #ed1f2b is 4.34:1; red section tags and breadcrumbs on charcoal about 2.7:1; footer small text 4.2:1 | WCAG AA fail on every primary button | `--red: #d81b26` (5.0:1, visually the same), `--red-on-dark: #ff9ca1` for small red text on charcoal, footer text at 76% white | S | Fixed `d26e884` |
 | I4 | P2 | All | Home | partner logos, `logo-header.png` | Partner logos up to 600x600 and 66 KB for a 200x120 tile, loaded eagerly; 53 KB PNG header logo | Mobile homepage weighed 788 KB | Resize logos to 2x tile size, lazy-load, WebP header and footer logos | S | Fixed `854b01b` |
 | I5 | P2 | All | Privacy, Cookie policy | policy text | Said Google Maps is on Home (it is only on Contact), did not mention the YouTube thumbnail, described Google Fonts | Legal pages should match what the site loads | Updated both pages and their "Last updated" date. **Owner should review the wording.** | S | Fixed `6684212` |
+| I7 | P3 | Mobile | Text pages | `<link rel=preload>` fonts in `<head>` | Mobile LCP 0.1 to 0.4 s slower after self-hosting fonts (table in section 3) | Small speed cost on slow phones; desktop and layout shift improved | Try: preload only Oswald (headings), subset Inter to the characters used, or use `font-display: optional` for body text. Re-run Lighthouse and keep whichever is fastest without bringing back layout shift | S | Open |
 | I6 | P2 | All | Home | `script.js` hero loader | `tryHeroVideo()` references `hero-bg.mp4`, which does not exist (call already disabled) | Dead code | Left in place (harmless); remove in a later cleanup | S | Open |
 
 ### A. Homepage
@@ -231,6 +266,7 @@ One main keyword per page, so pages do not compete with each other.
 - Before: `audit/screens/before/<page>__<device>.jpg`
 - After: `audit/screens/after/<page>__<device>.jpg` (blog pages use `blog_<slug>`, service pages `services_<slug>`)
 - All 11 sizes were captured and checked (`iphone-se`, `iphone-13`, `pixel-7`, `ipad-portrait`, `w320`, `w360`, `w390`, `w412`, `w768`, `w1024`, `w1440`); the measured metrics for every size are in `_metrics.json`. To keep the repo small, only four sizes are committed as images: `iphone-13`, `w320`, `ipad-portrait` and `w1440`, compressed to JPEG quality 55.
+- In the full-page captures the footer emblem can look blank: it is lazy-loaded and the capture does not scroll. Checked separately in Chromium after scrolling: it loads and displays.
 - Raw Lighthouse reports are gzipped JSON (`*.json.gz`); open with any Lighthouse viewer after unzipping.
 - `audit/` and this report are listed in `.vercelignore`, so they are not published on tcbescorts.com.
 
