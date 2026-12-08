@@ -14,13 +14,27 @@ document.addEventListener("DOMContentLoaded", function () {
     if (nav) nav.classList.remove("open");
     if (scrim) scrim.classList.remove("open");
     if (toggle) toggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("nav-open");
   }
 
   function openNav() {
     if (nav) nav.classList.add("open");
     if (scrim) scrim.classList.add("open");
     if (toggle) toggle.setAttribute("aria-expanded", "true");
+    document.body.classList.add("nav-open");
   }
+
+  /* Escape closes the open menu and returns focus to the menu button */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav && nav.classList.contains("open")) {
+      closeNav();
+      if (toggle) toggle.focus();
+    }
+  });
+  /* If the window grows past the mobile breakpoint, never leave the page locked */
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 992 && nav && nav.classList.contains("open")) closeNav();
+  });
 
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
@@ -187,7 +201,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var path = window.location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/\/+$/, "") || "/";
   var section = path === "/" ? "/" : "/" + path.split("/")[1];
   if (/^\/blog-/.test(section) || section === "/resources") section = "/blog";
-  if (/^\/service-/.test(section)) section = "/services";
+  if (/^\/service-(?!area$)/.test(section)) section = "/services";
   document.querySelectorAll(".main-nav a").forEach(function (link) {
     var href = (link.getAttribute("href") || "").split("#")[0].split("?")[0];
     if (href === section) {
