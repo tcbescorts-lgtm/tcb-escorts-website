@@ -316,6 +316,13 @@
 
   /* TCB-OVERRIDES-START */
   Object.assign(DICT.en, {
+  "hero.slogan": "Big Loads.<br />Safe Roads.",
+  "cta.requestQuote": "Request a Quote",
+  "trustband.h2": "A Trusted Logistics Partner",
+  "trustband.l1": "Certified PEVO pilot car operators",
+  "trustband.l2": "$1M Commercial Auto Liability Insurance",
+  "trustband.l3": "Coverage in the 48 contiguous states",
+  "trustband.l4": "Dispatch you can reach by phone or text",
   "nav.blog": "Blog",
   "cta.contactUs": "Contact Us",
   "cta.messageUs": "Message Us",
@@ -410,6 +417,13 @@
   "video.sub": "A short look at our pilot cars, our team and how we keep oversize loads moving safely.",
 });
   Object.assign(DICT.es, {
+  "hero.slogan": "Cargas Grandes.<br />Caminos Seguros.",
+  "cta.requestQuote": "Solicitar Cotización",
+  "trustband.h2": "Un Socio Logístico de Confianza",
+  "trustband.l1": "Operadores de vehículo piloto certificados PEVO",
+  "trustband.l2": "Seguro de Responsabilidad Civil de Auto Comercial por $1M",
+  "trustband.l3": "Cobertura en los 48 estados contiguos",
+  "trustband.l4": "Despacho disponible por teléfono o mensaje de texto",
   "nav.blog": "Blog",
   "cta.contactUs": "Contáctenos",
   "cta.messageUs": "Envíenos un Mensaje",
