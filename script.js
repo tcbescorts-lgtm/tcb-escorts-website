@@ -176,6 +176,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  /* Credentials page: "Request with your quote" adds the insurance request to the message */
+  var messageField = document.getElementById("q-message");
+  if (quoteParams.get("request") === "insurance" && messageField && !messageField.value) {
+    messageField.value = "Please also send a certificate of insurance. Certificate holder: ";
+    highlightField(messageField);
+    confirmMessages.push("an insurance certificate request added to your message");
+  }
+
   if (confirmMessages.length && pickupBanner) {
     pickupBanner.textContent =
       "We've " + confirmMessages.join(" and ") + ". Complete the form below to request your quote.";
