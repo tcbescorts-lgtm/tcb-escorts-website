@@ -121,56 +121,6 @@
       "source": "/blog-how-to-hire-a-pilot-car-company.html",
       "destination": "/blog/how-to-hire-a-pilot-car-company",
       "statusCode": 301
-    },
-    {
-      "source": "/service-lead-pilot-car",
-      "destination": "/services/lead-pilot-car",
-      "statusCode": 301
-    },
-    {
-      "source": "/service-lead-pilot-car.html",
-      "destination": "/services/lead-pilot-car",
-      "statusCode": 301
-    },
-    {
-      "source": "/service-chase-pilot-car",
-      "destination": "/services/chase-pilot-car",
-      "statusCode": 301
-    },
-    {
-      "source": "/service-chase-pilot-car.html",
-      "destination": "/services/chase-pilot-car",
-      "statusCode": 301
-    },
-    {
-      "source": "/service-high-pole-pilot-car",
-      "destination": "/services/high-pole-pilot-car",
-      "statusCode": 301
-    },
-    {
-      "source": "/service-high-pole-pilot-car.html",
-      "destination": "/services/high-pole-pilot-car",
-      "statusCode": 301
-    },
-    {
-      "source": "/service-steer-escort",
-      "destination": "/services/steer-escort",
-      "statusCode": 301
-    },
-    {
-      "source": "/service-steer-escort.html",
-      "destination": "/services/steer-escort",
-      "statusCode": 301
-    },
-    {
-      "source": "/service-route-survey",
-      "destination": "/services/route-survey",
-      "statusCode": 301
-    },
-    {
-      "source": "/service-route-survey.html",
-      "destination": "/services/route-survey",
-      "statusCode": 301
     }
   ],
   "rewrites": [
@@ -217,26 +167,6 @@
     {
       "source": "/blog/how-to-hire-a-pilot-car-company",
       "destination": "/blog-how-to-hire-a-pilot-car-company"
-    },
-    {
-      "source": "/services/lead-pilot-car",
-      "destination": "/service-lead-pilot-car"
-    },
-    {
-      "source": "/services/chase-pilot-car",
-      "destination": "/service-chase-pilot-car"
-    },
-    {
-      "source": "/services/high-pole-pilot-car",
-      "destination": "/service-high-pole-pilot-car"
-    },
-    {
-      "source": "/services/steer-escort",
-      "destination": "/service-steer-escort"
-    },
-    {
-      "source": "/services/route-survey",
-      "destination": "/service-route-survey"
     },
     {
       "source": "/portal",
@@ -326,15 +256,6 @@
       ]
     },
     {
-      "source": "/(.*)\\.woff2",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
       "source": "/(.*)\\.(css|js)",
       "headers": [
         {
@@ -369,7 +290,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://i.ytimg.com; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://maps.google.com https://www.google.com https://www.youtube-nocookie.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://i.ytimg.com; connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://maps.google.com https://www.google.com https://www.youtube-nocookie.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
         },
         {
           "key": "Permissions-Policy",
