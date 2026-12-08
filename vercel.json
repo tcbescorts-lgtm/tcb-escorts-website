@@ -1,7 +1,243 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/resources.html",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-what-is-a-pilot-car",
+      "destination": "/blog/what-is-a-pilot-car",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-what-is-a-pilot-car.html",
+      "destination": "/blog/what-is-a-pilot-car",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-why-pilot-cars-are-important",
+      "destination": "/blog/why-pilot-cars-are-important",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-why-pilot-cars-are-important.html",
+      "destination": "/blog/why-pilot-cars-are-important",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-when-is-a-pilot-car-required",
+      "destination": "/blog/when-is-a-pilot-car-required",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-when-is-a-pilot-car-required.html",
+      "destination": "/blog/when-is-a-pilot-car-required",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-lead-vs-chase-pilot-car",
+      "destination": "/blog/lead-vs-chase-pilot-car",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-lead-vs-chase-pilot-car.html",
+      "destination": "/blog/lead-vs-chase-pilot-car",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-high-pole-pilot-car",
+      "destination": "/blog/high-pole-pilot-car",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-high-pole-pilot-car.html",
+      "destination": "/blog/high-pole-pilot-car",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-steer-escort-vehicle",
+      "destination": "/blog/steer-escort-vehicle",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-steer-escort-vehicle.html",
+      "destination": "/blog/steer-escort-vehicle",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-pilot-car-faq",
+      "destination": "/blog/pilot-car-faq",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-pilot-car-faq.html",
+      "destination": "/blog/pilot-car-faq",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-pilot-car-requirements-certification-and-insurance",
+      "destination": "/blog/pilot-car-requirements-certification-and-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-pilot-car-requirements-certification-and-insurance.html",
+      "destination": "/blog/pilot-car-requirements-certification-and-insurance",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-pilot-car-route-planning-and-road-safety",
+      "destination": "/blog/pilot-car-route-planning-and-road-safety",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-pilot-car-route-planning-and-road-safety.html",
+      "destination": "/blog/pilot-car-route-planning-and-road-safety",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-how-to-hire-a-pilot-car-company",
+      "destination": "/blog/how-to-hire-a-pilot-car-company",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog-how-to-hire-a-pilot-car-company.html",
+      "destination": "/blog/how-to-hire-a-pilot-car-company",
+      "statusCode": 301
+    },
+    {
+      "source": "/service-lead-pilot-car",
+      "destination": "/services/lead-pilot-car",
+      "statusCode": 301
+    },
+    {
+      "source": "/service-lead-pilot-car.html",
+      "destination": "/services/lead-pilot-car",
+      "statusCode": 301
+    },
+    {
+      "source": "/service-chase-pilot-car",
+      "destination": "/services/chase-pilot-car",
+      "statusCode": 301
+    },
+    {
+      "source": "/service-chase-pilot-car.html",
+      "destination": "/services/chase-pilot-car",
+      "statusCode": 301
+    },
+    {
+      "source": "/service-high-pole-pilot-car",
+      "destination": "/services/high-pole-pilot-car",
+      "statusCode": 301
+    },
+    {
+      "source": "/service-high-pole-pilot-car.html",
+      "destination": "/services/high-pole-pilot-car",
+      "statusCode": 301
+    },
+    {
+      "source": "/service-steer-escort",
+      "destination": "/services/steer-escort",
+      "statusCode": 301
+    },
+    {
+      "source": "/service-steer-escort.html",
+      "destination": "/services/steer-escort",
+      "statusCode": 301
+    },
+    {
+      "source": "/service-route-survey",
+      "destination": "/services/route-survey",
+      "statusCode": 301
+    },
+    {
+      "source": "/service-route-survey.html",
+      "destination": "/services/route-survey",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/blog",
+      "destination": "/resources"
+    },
+    {
+      "source": "/blog/what-is-a-pilot-car",
+      "destination": "/blog-what-is-a-pilot-car"
+    },
+    {
+      "source": "/blog/why-pilot-cars-are-important",
+      "destination": "/blog-why-pilot-cars-are-important"
+    },
+    {
+      "source": "/blog/when-is-a-pilot-car-required",
+      "destination": "/blog-when-is-a-pilot-car-required"
+    },
+    {
+      "source": "/blog/lead-vs-chase-pilot-car",
+      "destination": "/blog-lead-vs-chase-pilot-car"
+    },
+    {
+      "source": "/blog/high-pole-pilot-car",
+      "destination": "/blog-high-pole-pilot-car"
+    },
+    {
+      "source": "/blog/steer-escort-vehicle",
+      "destination": "/blog-steer-escort-vehicle"
+    },
+    {
+      "source": "/blog/pilot-car-faq",
+      "destination": "/blog-pilot-car-faq"
+    },
+    {
+      "source": "/blog/pilot-car-requirements-certification-and-insurance",
+      "destination": "/blog-pilot-car-requirements-certification-and-insurance"
+    },
+    {
+      "source": "/blog/pilot-car-route-planning-and-road-safety",
+      "destination": "/blog-pilot-car-route-planning-and-road-safety"
+    },
+    {
+      "source": "/blog/how-to-hire-a-pilot-car-company",
+      "destination": "/blog-how-to-hire-a-pilot-car-company"
+    },
+    {
+      "source": "/services/lead-pilot-car",
+      "destination": "/service-lead-pilot-car"
+    },
+    {
+      "source": "/services/chase-pilot-car",
+      "destination": "/service-chase-pilot-car"
+    },
+    {
+      "source": "/services/high-pole-pilot-car",
+      "destination": "/service-high-pole-pilot-car"
+    },
+    {
+      "source": "/services/steer-escort",
+      "destination": "/service-steer-escort"
+    },
+    {
+      "source": "/services/route-survey",
+      "destination": "/service-route-survey"
+    },
     {
       "source": "/portal",
       "destination": "https://tcb-escorts-portal-tcb-escorts.vercel.app/portal"

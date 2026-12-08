@@ -183,11 +183,16 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* ---------------- Set active nav link ---------------- */
-  var currentPage = window.location.pathname.split("/").pop() || "index.html";
+  /* Works with clean URLs (/about, /blog/slug) and legacy .html paths. */
+  var path = window.location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/\/+$/, "") || "/";
+  var section = path === "/" ? "/" : "/" + path.split("/")[1];
+  if (/^\/blog-/.test(section) || section === "/resources") section = "/blog";
+  if (/^\/service-/.test(section)) section = "/services";
   document.querySelectorAll(".main-nav a").forEach(function (link) {
-    var href = link.getAttribute("href");
-    if (href === currentPage || (currentPage === "" && href === "index.html") || (href === "resources.html" && currentPage.indexOf("blog-") === 0)) {
+    var href = (link.getAttribute("href") || "").split("#")[0].split("?")[0];
+    if (href === section) {
       link.classList.add("active");
+      link.setAttribute("aria-current", "page");
     }
   });
 
@@ -284,9 +289,9 @@ document.addEventListener("DOMContentLoaded", function () {
         },
         { once: true }
       );
-      heroImg.srcset = "hero-tcb-team-vans-1200.webp 1200w, hero-tcb-team-vans.jpg 1920w";
+      heroImg.srcset = "/hero-tcb-team-vans-1200.webp 1200w, /hero-tcb-team-vans.jpg 1920w";
       heroImg.sizes = "100vw";
-      heroImg.src = "hero-tcb-team-vans.jpg";
+      heroImg.src = "/hero-tcb-team-vans.jpg";
       if (heroImg.complete && heroImg.naturalWidth > 0) {
         heroImg.classList.add("is-visible");
       }
@@ -369,7 +374,7 @@ document.addEventListener("DOMContentLoaded", function () {
   bar.innerHTML =
     '<a class="mobile-bar-call" href="tel:+16016339096">Call Dispatch</a>' +
     '<a class="mobile-bar-text" href="sms:6016339096?body=Hi%2C%20TCB%20Escorts%20can%20you%20tell%20me%20more%20about%20this%3F">Text Us</a>' +
-    '<a class="mobile-bar-quote" href="' + pre + 'contact.html#quote">Get a Quote</a>';
+    '<a class="mobile-bar-quote" href="' + pre + '/contact#quote">Get a Quote</a>';
   document.body.appendChild(bar);
 })();
 
