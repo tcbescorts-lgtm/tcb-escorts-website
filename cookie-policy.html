@@ -44,9 +44,38 @@
     </a>
     <nav class="main-nav" aria-label="Primary">
       <a href="/" data-i18n="nav.home">Home</a>
-      <a href="/services" data-i18n="nav.services">Services</a>
-      <a href="/about" data-i18n="nav.about">About</a>
-      <a href="/service-area" data-i18n="nav.serviceArea">Service Area</a>
+      <div class="nav-item has-dropdown">
+        <a href="/services" data-i18n="nav.services">Services</a>
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="dd-services" aria-label="Services menu"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dropdown" id="dd-services">
+          <a href="/services#lead" data-i18n="dd.lead">Lead Pilot Car</a>
+          <a href="/services#chase" data-i18n="dd.chase">Chase Pilot Car</a>
+          <a href="/services#high-pole" data-i18n="dd.highpole">High Pole Pilot Car</a>
+          <a href="/services#steer" data-i18n="dd.steer">Steer Escort</a>
+          <a href="/services#route-survey" data-i18n="dd.routesurvey">Route Survey</a>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <a href="/about" data-i18n="nav.about">About</a>
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="dd-about" aria-label="About menu"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dropdown" id="dd-about">
+          <a href="/about" data-i18n="dd.company">Our Company</a>
+          <a href="/about#standards" data-i18n="dd.standards">What to Expect</a>
+          <a href="/about#certifications" data-i18n="dd.certs">Certifications &amp; Insurance</a>
+          <a href="/booking-policy" data-i18n="dd.booking">Booking Policy</a>
+        </div>
+      </div>
+      <div class="nav-item has-dropdown">
+        <a href="/service-area" data-i18n="nav.serviceArea">Service Area</a>
+        <button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="dd-service-area" aria-label="Service Area menu"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dropdown" id="dd-service-area">
+          <a href="/service-area" data-i18n="dd.coverage">Coverage Overview</a>
+          <a href="/service-area#coverage-map" data-i18n="dd.map">Coverage Map</a>
+          <a href="/blog/pilot-car-requirements-certification-and-insurance" data-i18n="dd.requirements">Pilot Car Requirements</a>
+          <a href="/blog/when-is-a-pilot-car-required" data-i18n="dd.required">When Is a Pilot Car Required?</a>
+          <a href="/blog/pilot-car-route-planning-and-road-safety" data-i18n="dd.routeplanning">Route Planning</a>
+        </div>
+      </div>
       <a href="/blog" data-i18n="nav.blog">Blog</a>
       <a href="/careers" data-i18n="nav.careers">Careers</a>
       <a href="/contact" data-i18n="nav.contact">Contact</a>
