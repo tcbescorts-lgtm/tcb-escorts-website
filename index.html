@@ -32,6 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+<link rel="preload" as="image" href="/hero-tcb-team-vans-1200.webp" imagesrcset="/hero-tcb-team-vans-768.webp 768w, /hero-tcb-team-vans-1200.webp 1200w, /hero-tcb-team-vans.jpg 1920w" imagesizes="100vw" fetchpriority="high" />
 <link rel="stylesheet" href="/style.css" />
 
 <script type="application/ld+json">
@@ -105,17 +106,17 @@
   <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="hero-media" id="hero-media" aria-hidden="true">
-      <video id="hero-bg-video" muted loop playsinline preload="none"></video>
-      <img id="hero-bg-img" alt="" />
+      <img id="hero-bg-img" class="is-visible" src="/hero-tcb-team-vans-1200.webp" srcset="/hero-tcb-team-vans-768.webp 768w, /hero-tcb-team-vans-1200.webp 1200w, /hero-tcb-team-vans.jpg 1920w" sizes="100vw" width="1920" height="1093" alt="" fetchpriority="high" decoding="async" />
     </div>
     <div class="hero-overlay"></div>
     <div class="container">
       <div class="hero-content">
         <span class="hero-eyebrow" data-i18n="hero.eyebrow">Big Loads. Safe Roads.</span>
-        <h1 data-i18n-html="hero.h1">Pilot Car Services<br />Across United States</h1>
-        <p class="hero-tagline" data-i18n="hero.tagline">TCB Escorts provides experienced lead, chase, high pole, route survey and steer pilot car services across the United States and escort vehicle support for oversize and overweight loads.</p>
+        <h1 data-i18n-html="hero.h1">Pilot Car Services<br />in the 48 Contiguous States</h1>
+        <p class="hero-tagline" data-i18n="hero.tagline">TCB Escorts LLC provides lead, chase, high pole and steer pilot cars plus route surveys for oversize and overweight loads in the 48 contiguous states, dispatched from Jackson, Mississippi.</p>
         <div class="hero-actions">
-          <a href="/contact" class="btn btn-primary" data-i18n="cta.contactUs">Contact Us</a>
+          <a href="/contact#quote" class="btn btn-primary" data-i18n="cta.getQuote">Get a Quote</a>
+          <a href="tel:+16016339096" class="btn btn-outline" data-i18n="cta.callDispatch" data-track="click_to_call">Call Dispatch</a>
         </div>
       </div>
     </div>
@@ -146,26 +147,31 @@
           <h3 data-i18n="service.lead.title">Lead Escort</h3>
           <p data-i18n="service.lead.desc">Drives ahead of the load, watching for low clearances, tight turns, work zones and oncoming traffic, and radios what it sees.</p>
           <a href="/contact?position=Lead#quote" class="card-link" data-i18n="learnMore">Request this service &rarr;</a>
+          <a href="/services/lead-pilot-car" class="card-link card-link--quiet">About lead pilot cars &rarr;</a>
         </div>
         <div class="service-card">
           <h3 data-i18n="service.chase.title">Chase Escort</h3>
           <p data-i18n="service.chase.desc">Follows behind to keep traffic from crowding the load, help with lane changes and merges, and keep an eye on the load itself.</p>
           <a href="/contact?position=Chase#quote" class="card-link" data-i18n="learnMore">Request this service &rarr;</a>
+          <a href="/services/chase-pilot-car" class="card-link card-link--quiet">About chase pilot cars &rarr;</a>
         </div>
         <div class="service-card">
           <h3 data-i18n="service.highpole.title">High Pole Escort</h3>
           <p data-i18n="service.highpole.desc">Leads with a height pole set just above the tallest point of the load to check clearance under wires, signs and bridges.</p>
           <a href="/contact?position=High%20Pole#quote" class="card-link" data-i18n="learnMore">Request this service &rarr;</a>
+          <a href="/services/high-pole-pilot-car" class="card-link card-link--quiet">About high pole pilot cars &rarr;</a>
         </div>
         <div class="service-card">
           <h3 data-i18n="service.steer.title">Steer Escort</h3>
-          <p data-i18n="service.steer.desc">Steering support for long or articulated loads through tight turns and intersections, as the assignment requires.</p>
+          <p data-i18n="service.steer.desc">Steering support for long or articulated loads through tight turns and intersections, when the permit or the hauler calls for it.</p>
           <a href="/contact?position=Steer#quote" class="card-link" data-i18n="learnMore">Request this service &rarr;</a>
+          <a href="/services/steer-escort" class="card-link card-link--quiet">About steer escorts &rarr;</a>
         </div>
         <div class="service-card">
           <h3 data-i18n="service.routesurvey.title">Route Survey</h3>
           <p data-i18n="service.routesurvey.desc">A drive-through of the planned route before moving day to check clearances, turns and trouble spots.</p>
           <a href="/contact?position=Route%20Survey#quote" class="card-link" data-i18n="learnMore">Request this service &rarr;</a>
+          <a href="/services/route-survey" class="card-link card-link--quiet">About route surveys &rarr;</a>
         </div>
       </div>
     </div>
@@ -183,6 +189,10 @@
         <div class="step"><div class="num"></div><div><h3 data-i18n="how.step2.title">We review the move</h3><p data-i18n="how.step2.desc">Dispatch checks the route, the positions required and driver availability.</p></div></div>
         <div class="step"><div class="num"></div><div><h3 data-i18n="how.step3.title">You get a confirmation</h3><p data-i18n="how.step3.desc">Pricing, positions and schedule, confirmed with you before dispatch.</p></div></div>
         <div class="step"><div class="num"></div><div><h3 data-i18n="how.step4.title">We escort the load</h3><p data-i18n="how.step4.desc">Our drivers stay in contact with your driver from pickup to delivery.</p></div></div>
+      </div>
+      <div class="hero-actions section-actions">
+        <a href="/contact#quote" class="btn btn-primary" data-i18n="cta.getQuote">Get a Quote</a>
+        <a href="tel:+16016339096" class="btn btn-outline" data-i18n="cta.callDispatch" data-track="click_to_call">Call Dispatch</a>
       </div>
     </div>
   </section>
@@ -214,8 +224,8 @@
           <span class="section-tag" data-i18n="why.tag">Why TCB</span>
           <h2 data-i18n="why.h2">Why carriers and brokers call TCB Escorts</h2>
           <div class="text-blocks">
-            <div class="text-block"><h3 data-i18n="why.experienced">Experienced escort teams</h3><p>More than 1,300 loads escorted for over 110 carrier and broker partners, with certified escort / pilot vehicle operators who hold state PEVO certifications.</p></div>
-            <div class="text-block"><h3 data-i18n="why.insured">$1 Million Insured</h3><p data-i18n="why.insured.desc">Contact our team to request insurance documentation. We share it directly rather than posting it publicly.</p><p><a href="sms:6016339096?body=Hi%2C%20TCB%20Escorts.%20May%20I%20request%20a%20copy%20of%20your%20insurance%20documentation%20and%20credentials%3F" class="card-link" data-track="request_insurance_docs">Request Insurance &amp; Credentials &rarr;</a></p></div>
+            <div class="text-block"><h3 data-i18n="why.experienced">Experienced pilot car teams</h3><p>More than 1,300 loads escorted for over 110 carrier and broker partners, with certified escort / pilot vehicle operators who hold state PEVO certifications.</p></div>
+            <div class="text-block"><h3 data-i18n="why.insured">$1 Million Insured</h3><p data-i18n="why.insured.desc">Contact our team to request insurance documentation. We share it directly rather than posting it publicly.</p><p><a href="/credentials-insurance#request" class="card-link" data-track="request_insurance_docs">Request Insurance &amp; Credentials &rarr;</a></p></div>
             <div class="text-block"><h3 data-i18n="why.communication">Clear communication</h3><p data-i18n="why.communication.desc">Written confirmation of route, schedule and positions, and a dispatcher you can reach by phone or text.</p></div>
           </div>
         </div>
@@ -231,9 +241,9 @@
         <h2 data-i18n="serve.h2">Built for Carriers, Brokers &amp; Owner-Operators</h2>
       </div>
       <div class="serve-grid">
-        <div class="serve-item"><h3 data-i18n="serve.carriers.title">Heavy Haul Carriers</h3><p data-i18n="serve.carriers.desc">Escort coverage for permitted oversize and overweight loads, including multi-state moves.</p></div>
-        <div class="serve-item"><h3 data-i18n="serve.brokers.title">Freight Brokers</h3><p data-i18n="serve.brokers.desc">One point of contact for escort positions on your customer's route, with fast answers.</p></div>
-        <div class="serve-item"><h3 data-i18n="serve.owners.title">Owner-Operators</h3><p data-i18n="serve.owners.desc">Simple scheduling and a professional escort team for your next permitted move.</p></div>
+        <div class="serve-item"><h3 data-i18n="serve.carriers.title">Heavy Haul Carriers</h3><p data-i18n="serve.carriers.desc">Escort coverage for permitted oversize and overweight loads, including multi-state moves.</p><a class="card-link" href="/contact#quote">Request a quote &rarr;</a></div>
+        <div class="serve-item"><h3 data-i18n="serve.brokers.title">Freight Brokers</h3><p data-i18n="serve.brokers.desc">One point of contact for escort positions on your customer's route, with fast answers.</p><a class="card-link" href="/contact#quote">Request a quote &rarr;</a></div>
+        <div class="serve-item"><h3 data-i18n="serve.owners.title">Owner-Operators</h3><p data-i18n="serve.owners.desc">Simple scheduling and a professional escort team for your next permitted move.</p><a class="card-link" href="/contact#quote">Request a quote &rarr;</a></div>
       </div>
     </div>
   </section>
@@ -247,7 +257,7 @@
           <h2>Certified Escort / Pilot Vehicle Operators</h2>
           <p>Our operators are trained, state certified and fully insured, with $1M Commercial Auto Liability Insurance. Contact our team to request insurance documentation and credentials.</p>
         </div>
-        <a href="sms:6016339096?body=Hi%2C%20TCB%20Escorts.%20May%20I%20request%20a%20copy%20of%20your%20insurance%20documentation%20and%20credentials%3F" class="btn btn-primary" data-track="request_insurance_docs" data-i18n="cta.requestInsurance">Request Insurance &amp; Credentials</a>
+        <a href="/credentials-insurance#request" class="btn btn-primary" data-track="request_insurance_docs" data-i18n="cta.requestInsurance">Request Insurance &amp; Credentials</a>
       </div>
       <div class="cert-cols">
         <div class="cert-col">
@@ -261,7 +271,7 @@
         <div class="cert-col">
           <h3>Trainings</h3>
           <ul>
-            <li><a href="https://www.esc.org/program/pilot-car" target="_blank" rel="noopener">Evergreen Safety Council</a></li>
+            <li>Evergreen Safety Council pilot car training</li>
             <li>State-Specific Programs</li>
             <li>Defensive Driving Certificate</li>
             <li>Flagger Certification</li>
@@ -269,6 +279,7 @@
           </ul>
         </div>
       </div>
+      <p class="cert-more"><a class="card-link" href="/credentials-insurance">See all credentials and insurance details &rarr;</a></p>
     </div>
   </section>
 
@@ -300,7 +311,10 @@
         <h2 data-i18n="partners.h2">Carriers &amp; Brokers Who Run With Us</h2>
       </div>
     </div>
-    <div class="partner-marquee" aria-label="Carrier and broker partners"><ul class="partner-track"><li class="partner-tile"><img src="/partner-4-wheel-motion-logistics.webp" alt="4 Wheel Motion Logistics LLC logo" width="600" height="600" /></li><li class="partner-tile"><img src="/partner-angelos-transportation.webp" alt="Angelo's Transportation LLC logo" width="443" height="450" /></li><li class="partner-tile"><img src="/partner-bds.webp" alt="BDS logo" width="600" height="218" /></li><li class="partner-tile"><img src="/partner-daily-express.webp" alt="Daily Express, Inc. logo" width="214" height="113" /></li><li class="partner-tile"><img src="/partner-de-mase-trucking-rigging.webp" alt="De Mase Trucking and Rigging logo" width="398" height="200" /></li><li class="partner-tile"><img src="/partner-lee-transportation.webp" alt="Lee Transportation logo" width="500" height="112" /></li><li class="partner-tile"><img src="/partner-moldsurs.webp" alt="Moldsurs Inc logo" width="600" height="229" /></li><li class="partner-tile"><img src="/partner-reliable-permit-solutions.webp" alt="Reliable Permit Solutions logo" width="300" height="90" /></li><li class="partner-tile"><img src="/partner-sentinel-pilot-car-services.webp" alt="Sentinel Pilot Car Services logo" width="306" height="89" /></li><li class="partner-tile"><img src="/partner-thacker-gray.webp" alt="Thacker Heavy Haul LLC logo" width="344" height="120" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-4-wheel-motion-logistics.webp" alt="" width="600" height="600" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-angelos-transportation.webp" alt="" width="443" height="450" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-bds.webp" alt="" width="600" height="218" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-daily-express.webp" alt="" width="214" height="113" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-de-mase-trucking-rigging.webp" alt="" width="398" height="200" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-lee-transportation.webp" alt="" width="500" height="112" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-moldsurs.webp" alt="" width="600" height="229" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-reliable-permit-solutions.webp" alt="" width="300" height="90" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-sentinel-pilot-car-services.webp" alt="" width="306" height="89" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-thacker-gray.webp" alt="" width="344" height="120" /></li></ul></div>
+    <p class="partner-note">A few of the carriers and brokers we have escorted loads for.</p>
+    <div class="partner-marquee" role="region" aria-label="Carrier and broker partner logos">
+    <button type="button" class="marquee-toggle" aria-pressed="false">Pause logos</button><ul class="partner-track"><li class="partner-tile"><img src="/partner-4-wheel-motion-logistics.webp" alt="4 Wheel Motion Logistics LLC logo" width="600" height="600" /></li><li class="partner-tile"><img src="/partner-angelos-transportation.webp" alt="Angelo's Transportation LLC logo" width="443" height="450" /></li><li class="partner-tile"><img src="/partner-bds.webp" alt="BDS logo" width="600" height="218" /></li><li class="partner-tile"><img src="/partner-daily-express.webp" alt="Daily Express, Inc. logo" width="214" height="113" /></li><li class="partner-tile"><img src="/partner-de-mase-trucking-rigging.webp" alt="De Mase Trucking and Rigging logo" width="398" height="200" /></li><li class="partner-tile"><img src="/partner-lee-transportation.webp" alt="Lee Transportation logo" width="500" height="112" /></li><li class="partner-tile"><img src="/partner-moldsurs.webp" alt="Moldsurs Inc logo" width="600" height="229" /></li><li class="partner-tile"><img src="/partner-reliable-permit-solutions.webp" alt="Reliable Permit Solutions logo" width="300" height="90" /></li><li class="partner-tile"><img src="/partner-sentinel-pilot-car-services.webp" alt="Sentinel Pilot Car Services logo" width="306" height="89" /></li><li class="partner-tile"><img src="/partner-thacker-gray.webp" alt="Thacker Heavy Haul LLC logo" width="344" height="120" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-4-wheel-motion-logistics.webp" alt="" width="600" height="600" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-angelos-transportation.webp" alt="" width="443" height="450" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-bds.webp" alt="" width="600" height="218" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-daily-express.webp" alt="" width="214" height="113" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-de-mase-trucking-rigging.webp" alt="" width="398" height="200" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-lee-transportation.webp" alt="" width="500" height="112" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-moldsurs.webp" alt="" width="600" height="229" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-reliable-permit-solutions.webp" alt="" width="300" height="90" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-sentinel-pilot-car-services.webp" alt="" width="306" height="89" /></li><li class="partner-tile" aria-hidden="true"><img src="/partner-thacker-gray.webp" alt="" width="344" height="120" /></li></ul>
+    </div>
   </section>
 
   <section class="bg-alt">
@@ -308,7 +322,7 @@
       <div class="coverage-layout">
         <div>
           <span class="section-tag" data-i18n="coverage.tag">Coverage</span>
-          <h2 data-i18n="coverage.h2">Pilot Car Services Across the United States</h2>
+          <h2 data-i18n="coverage.h2">Pilot Car Coverage in the 48 Contiguous States</h2>
           <p style="margin:14px 0 20px;" data-i18n="coverage.sub">Dispatch arranges lead, chase, high pole and steer coverage along your route in 48 states, using our own vehicles and our established network of drivers. Send us your route and we will confirm coverage for your dates.</p>
           
           <p style="margin-top:14px;"><a class="card-link" href="/service-area" data-i18n="coverage.link">See our service area &rarr;</a></p>
@@ -328,7 +342,7 @@
       <div style="max-width:760px;margin:0 auto;">
         <div class="faq-item">
           <button class="faq-q"><span data-i18n="faq.q1">Do you provide pilot car services in my state?</span><svg viewBox="0 0 24 24"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></button>
-          <div class="faq-a"><p data-i18n="faq.a1">Yes. We provide pilot car and escort vehicle services across 48 states, using our own vehicles and our established network of escort drivers. Coverage depends on your route and dates, so send us the details and dispatch will confirm.</p></div>
+          <div class="faq-a"><p data-i18n="faq.a1">Yes. We provide pilot car and escort vehicle services in the 48 contiguous states, using our own vehicles and our established network of escort drivers. Coverage depends on your route and dates, so send us the details and dispatch will confirm.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-q"><span data-i18n="faq.q2">How quickly can I book an escort?</span><svg viewBox="0 0 24 24"><path d="M11 5h2v14h-2zM5 11h14v2H5z"/></svg></button>
@@ -373,7 +387,7 @@
           <div class="resource-card-body"><h3>When Is a Pilot Car Required?</h3><p>Why the answer depends on your permit, your route and your state.</p><span class="card-link">Read the guide &rarr;</span></div>
         </a>
       </div>
-      <p class="center-link"><a class="card-link" href="/blog">All guides &rarr;</a></p>
+      <p class="center-link"><a class="card-link" href="/blog">All pilot car guides &rarr;</a></p>
     </div>
   </section>
 
@@ -384,7 +398,8 @@
       <h2 data-i18n="finalcta.h2">Moving an Oversize Load?</h2>
       <p data-i18n="finalcta.sub">Send us your route, dimensions and travel date, and we will confirm your escort positions.</p>
       <div class="hero-actions">
-        <a href="sms:6016339096?body=Hi%2C%20TCB%20Escorts%20can%20you%20tell%20me%20more%20about%20this%3F" class="btn btn-primary" data-i18n="cta.messageUs">Message Us</a>
+        <a href="/contact#quote" class="btn btn-primary" data-i18n="cta.getQuote">Get a Quote</a>
+        <a href="tel:+16016339096" class="btn btn-outline" data-i18n="cta.callDispatch" data-track="click_to_call">Call Dispatch</a>
       </div>
     </div>
   </section>

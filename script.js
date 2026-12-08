@@ -73,6 +73,12 @@ document.addEventListener("DOMContentLoaded", function () {
     var answer = item.querySelector(".faq-a");
     if (!question || !answer) return;
     question.setAttribute("aria-expanded", item.classList.contains("open") ? "true" : "false");
+    var answer = item.querySelector(".faq-a");
+    if (answer) {
+      if (!answer.id) answer.id = "faq-a-" + Math.random().toString(36).slice(2, 8);
+      question.setAttribute("aria-controls", answer.id);
+      question.setAttribute("type", "button");
+    }
 
     question.addEventListener("click", function () {
       var isOpen = item.classList.contains("open");
@@ -309,6 +315,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function tryHeroImage() {
       if (!heroImg) return;
+      /* The photo is now in the HTML (preloaded for LCP); nothing to swap in. */
+      if (heroImg.getAttribute("src")) { heroImg.classList.add("is-visible"); return; }
       heroImg.addEventListener(
         "load",
         function () {
@@ -333,6 +341,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // tryHeroVideo(); (disabled: no hero-bg.mp4 on the server, avoids a 404 on every visit)
     tryHeroImage();
+  }
+
+  /* A10: pause / play the partner logo strip */
+  var mq = document.querySelector(".partner-marquee");
+  var mqBtn = mq && mq.querySelector(".marquee-toggle");
+  if (mqBtn) {
+    mqBtn.addEventListener("click", function () {
+      var paused = mq.classList.toggle("is-paused");
+      mqBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+      mqBtn.textContent = paused ? "Play logos" : "Pause logos";
+    });
   }
 
   /* ---------------- Certifications carousel ---------------- */

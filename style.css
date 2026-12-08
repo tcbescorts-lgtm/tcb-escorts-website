@@ -2857,3 +2857,20 @@ nav.breadcrumb a { color: inherit; }
 @media (min-width: 993px) { .mobile-bar { display: none !important; } }
 /* B1: page does not scroll behind the open menu */
 body.nav-open { overflow: hidden; }
+
+/* B15: hero label readable on any part of the photo */
+.hero-eyebrow { display: inline-block; color: #ffffff; background: var(--red); padding: 5px 10px; border-radius: var(--radius-sm); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.section-actions { justify-content: center; margin-top: 36px; }
+.card-link--quiet { display: inline-block; margin-top: 8px; color: var(--ink-soft); }
+.service-card .card-link + .card-link--quiet { margin-left: 0; }
+.serve-item .card-link { display: inline-block; margin-top: 12px; }
+.cert-more { margin-top: 22px; }
+.cert-strip .cert-more .card-link { color: #ffffff; }
+/* A10 */
+.partner-note { text-align: center; color: var(--ink-soft); margin: -8px auto 18px; padding: 0 16px; }
+.partner-marquee { position: relative; }
+.partner-marquee.is-paused .partner-track, .partner-marquee:focus-within .partner-track { animation-play-state: paused; }
+.marquee-toggle { position: absolute; right: 12px; top: -44px; z-index: 2; font: 600 0.75rem/1 var(--font-head); letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 10px 14px; min-height: 36px; background: #ffffff; color: #3f444d; border: 1px solid #cfd3d9; border-radius: var(--radius-sm); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .marquee-toggle { display: none; } }
