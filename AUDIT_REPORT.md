@@ -3,6 +3,20 @@
 Site: https://www.tcbescorts.com (repo `tcbescorts-lgtm/tcb-escorts-website`, static HTML on Vercel)
 Audit date: December 7 to 8, 2026. Branch: `claude/wizardly-hopper-78eywm`. Baseline commit: `aa7be26` (same as the live site).
 
+## Owner decision, December 8, 2026: keep the old look
+
+The owner reviewed the redesigned version and prefers the old site. The branch now keeps the **old look exactly** (header, buttons, text-message bubble, phone bar, footer, colors, fonts, images, homepage layout and page headings as written) and keeps only these hidden fixes:
+
+- **I1:** the language script no longer swaps in stale English text. Visitors now see the text that is actually written in each page. Live today the About heading shows "BIG LOADS. SAFE ROADS.", Services shows "Pilot Car Escort Services", and the Service Area intro says "coast to coast". With the fix they show "About TCB Escorts", "Pilot Car Services for Oversize Loads" and the Mississippi home-base text from the page files.
+- **A2:** "Across United States", "across the United States" and "nationwide" now say "48 contiguous states". The homepage heading wraps to three lines on desktop because of the longer wording.
+- **A1, A3:** browser-tab titles of 60 characters or fewer, descriptions, link previews with a share photo, and canonical tags.
+- **A4, A13:** internal links go straight to clean addresses (no redirect hop). Guides move to `/blog/<slug>` and the blog index to `/blog`, with 301 redirects from the old addresses.
+- **D:** business, FAQ, breadcrumb and article data for search engines (not visible), and an updated sitemap with 17 URLs.
+
+Removed from the branch and now only **proposals** in this report: the 5 service pages, the Credentials & Insurance page, the custom 404 page, the header phone number, the new buttons, the new footer, the phone bar change, the darker red, the self-hosted fonts, the image changes and the new headings. Section 3 scores and the after screenshots show the redesigned version, not the branch as it is now.
+
+Checked on the kept-fixes version: old and new pages were screenshotted side by side at 390 and 1440 px on 8 pages. The look is the same, and the only differences are the corrected text above. The link check found 0 broken links and 0 redirects across 83 URLs.
+
 ## 1. Summary
 
 The site was already in better shape than most small fleet sites: fast pages, consent-gated analytics, a real 48-state map with no Alaska or Hawaii, ten useful guides with sources, and good mobile layouts with no sideways scrolling. The problems were in four places:
