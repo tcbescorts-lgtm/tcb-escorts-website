@@ -19,7 +19,7 @@
       "cta.callNow": "Call Now",
 
       "footer.tagline": "Big Loads. Safe Roads.",
-      "footer.desc": "Pilot Car &amp; Oversize Load Escort Services Across 48 States.",
+      "footer.desc": "Pilot Car &amp; Oversize Load Escort Services in the 48 Contiguous States.",
       "footer.desc2": "Pilot Car &amp; Oversize Load Escort Services Across 48 States",
       "footer.company": "Company",
       "footer.contactHeading": "Contact",
@@ -162,7 +162,7 @@
       "cta.callNow": "Llamar Ahora",
 
       "footer.tagline": "Cargas Grandes. Caminos Seguros.",
-      "footer.desc": "Servicios de Escolta y Vehículos Piloto para Cargas Sobredimensionadas en 48 Estados.",
+      "footer.desc": "Servicios de Escolta y Vehículos Piloto para Cargas Sobredimensionadas en los 48 Estados Contiguos.",
       "footer.desc2": "Servicios de Escolta y Vehículos Piloto para Cargas Sobredimensionadas en 48 Estados",
       "footer.company": "Compañía",
       "footer.contactHeading": "Contacto",

@@ -94,8 +94,9 @@
       a.setAttribute("data-cookie-settings", "");
       a.textContent = "Cookie Settings";
       a.addEventListener("click", function (e) { e.preventDefault(); showBanner(); });
-      legal.appendChild(document.createTextNode(" · "));
-      legal.appendChild(a);
+      var li = document.createElement("li");
+      li.appendChild(a);
+      legal.appendChild(li);
     }
   });
 
