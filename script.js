@@ -10,17 +10,43 @@ document.addEventListener("DOMContentLoaded", function () {
   var nav = document.querySelector(".main-nav");
   var scrim = document.querySelector(".nav-scrim");
 
-  function closeNav() {
-    if (nav) nav.classList.remove("open");
+  /* B1: Escape closes the menu, focus moves into it and back to the button,
+     Tab stays inside while it is open, and the page behind does not scroll. */
+  function closeNav(returnFocus) {
+    if (!nav || !nav.classList.contains("open")) return;
+    nav.classList.remove("open");
     if (scrim) scrim.classList.remove("open");
-    if (toggle) toggle.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("nav-open");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+      if (returnFocus) toggle.focus();
+    }
   }
 
   function openNav() {
-    if (nav) nav.classList.add("open");
+    if (!nav) return;
+    nav.classList.add("open");
     if (scrim) scrim.classList.add("open");
-    if (toggle) toggle.setAttribute("aria-expanded", "true");
+    document.body.classList.add("nav-open");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Close menu");
+    }
+    var first = nav.querySelector("a");
+    if (first) first.focus();
   }
+
+  document.addEventListener("keydown", function (e) {
+    if (!nav || !nav.classList.contains("open")) return;
+    if (e.key === "Escape") { closeNav(true); return; }
+    if (e.key !== "Tab") return;
+    var items = [toggle].concat(Array.prototype.slice.call(nav.querySelectorAll("a")));
+    var i = items.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+    else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+  });
+  window.addEventListener("resize", function () { if (window.innerWidth > 992) closeNav(false); });
 
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
@@ -47,6 +73,12 @@ document.addEventListener("DOMContentLoaded", function () {
     var answer = item.querySelector(".faq-a");
     if (!question || !answer) return;
     question.setAttribute("aria-expanded", item.classList.contains("open") ? "true" : "false");
+    var answer = item.querySelector(".faq-a");
+    if (answer) {
+      if (!answer.id) answer.id = "faq-a-" + Math.random().toString(36).slice(2, 8);
+      question.setAttribute("aria-controls", answer.id);
+      question.setAttribute("type", "button");
+    }
 
     question.addEventListener("click", function () {
       var isOpen = item.classList.contains("open");
@@ -176,6 +208,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  /* Credentials page: "Request with your quote" adds the insurance request to the message */
+  var messageField = document.getElementById("q-message");
+  if (quoteParams.get("request") === "insurance" && messageField && !messageField.value) {
+    messageField.value = "Please also send a certificate of insurance. Certificate holder: ";
+    highlightField(messageField);
+    confirmMessages.push("an insurance certificate request added to your message");
+  }
+
   if (confirmMessages.length && pickupBanner) {
     pickupBanner.textContent =
       "We've " + confirmMessages.join(" and ") + ". Complete the form below to request your quote.";
@@ -183,11 +223,16 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* ---------------- Set active nav link ---------------- */
-  var currentPage = window.location.pathname.split("/").pop() || "index.html";
+  /* Works with clean URLs (/about, /blog/slug) and legacy .html paths. */
+  var path = window.location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/").replace(/\/+$/, "") || "/";
+  var section = path === "/" ? "/" : "/" + path.split("/")[1];
+  if (/^\/blog-/.test(section) || section === "/resources") section = "/blog";
+  if (/^\/service-/.test(section)) section = "/services";
   document.querySelectorAll(".main-nav a").forEach(function (link) {
-    var href = link.getAttribute("href");
-    if (href === currentPage || (currentPage === "" && href === "index.html") || (href === "resources.html" && currentPage.indexOf("blog-") === 0)) {
+    var href = (link.getAttribute("href") || "").split("#")[0].split("?")[0];
+    if (href === section) {
       link.classList.add("active");
+      link.setAttribute("aria-current", "page");
     }
   });
 
@@ -270,6 +315,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function tryHeroImage() {
       if (!heroImg) return;
+      /* The photo is now in the HTML (preloaded for LCP); nothing to swap in. */
+      if (heroImg.getAttribute("src")) { heroImg.classList.add("is-visible"); return; }
       heroImg.addEventListener(
         "load",
         function () {
@@ -284,9 +331,9 @@ document.addEventListener("DOMContentLoaded", function () {
         },
         { once: true }
       );
-      heroImg.srcset = "hero-tcb-team-vans-1200.webp 1200w, hero-tcb-team-vans.jpg 1920w";
+      heroImg.srcset = "/hero-tcb-team-vans-1200.webp 1200w, /hero-tcb-team-vans.jpg 1920w";
       heroImg.sizes = "100vw";
-      heroImg.src = "hero-tcb-team-vans.jpg";
+      heroImg.src = "/hero-tcb-team-vans.jpg";
       if (heroImg.complete && heroImg.naturalWidth > 0) {
         heroImg.classList.add("is-visible");
       }
@@ -294,6 +341,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // tryHeroVideo(); (disabled: no hero-bg.mp4 on the server, avoids a 404 on every visit)
     tryHeroImage();
+  }
+
+  /* A10: pause / play the partner logo strip */
+  var mq = document.querySelector(".partner-marquee");
+  var mqBtn = mq && mq.querySelector(".marquee-toggle");
+  if (mqBtn) {
+    mqBtn.addEventListener("click", function () {
+      var paused = mq.classList.toggle("is-paused");
+      mqBtn.setAttribute("aria-pressed", paused ? "true" : "false");
+      mqBtn.textContent = paused ? "Play logos" : "Pause logos";
+    });
   }
 
   /* ---------------- Certifications carousel ---------------- */
@@ -360,16 +418,17 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-/* Mobile action bar: Call / Text / Quote, shown on small screens only */
+/* B4: sticky action bar: Call Dispatch + Get a Quote, shown up to 992px wide */
 (function () {
   if (document.querySelector(".mobile-bar")) return;
   var pre = "";
   var bar = document.createElement("div");
   bar.className = "mobile-bar";
+  bar.setAttribute("aria-label", "Quick actions");
+  bar.setAttribute("role", "region");
   bar.innerHTML =
-    '<a class="mobile-bar-call" href="tel:+16016339096">Call Dispatch</a>' +
-    '<a class="mobile-bar-text" href="sms:6016339096?body=Hi%2C%20TCB%20Escorts%20can%20you%20tell%20me%20more%20about%20this%3F">Text Us</a>' +
-    '<a class="mobile-bar-quote" href="' + pre + 'contact.html#quote">Get a Quote</a>';
+    '<a class="mobile-bar-call" href="tel:+16016339096" data-track="click_to_call">Call Dispatch</a>' +
+    '<a class="mobile-bar-quote" href="' + pre + '/contact#quote">Get a Quote</a>';
   document.body.appendChild(bar);
 })();
 

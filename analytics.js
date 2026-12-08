@@ -64,7 +64,7 @@
     // Scrolling or using the page is NOT treated as consent.
     b.innerHTML =
       "<div class=\"cookie-text\"><strong class=\"cookie-title\">Cookies</strong>" +
-      "<p>May we use Google Analytics cookies to see how visitors use this site? They load only if you accept. See our <a href=\"" + pre + "cookie-policy.html\">Cookie Policy</a> and <a href=\"" + pre + "privacy.html\">Privacy Policy</a>.</p></div>" +
+      "<p>May we use Google Analytics cookies to see how visitors use this site? They load only if you accept. See our <a href=\"" + pre + "/cookie-policy\">Cookie Policy</a> and <a href=\"" + pre + "/privacy\">Privacy Policy</a>.</p></div>" +
       "<div class=\"cookie-actions\"><button type=\"button\" class=\"btn btn-outline btn-sm\" data-consent=\"denied\">Decline</button> " +
       "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-consent=\"granted\">Accept</button></div>";
     document.body.appendChild(b);
@@ -94,8 +94,9 @@
       a.setAttribute("data-cookie-settings", "");
       a.textContent = "Cookie Settings";
       a.addEventListener("click", function (e) { e.preventDefault(); showBanner(); });
-      legal.appendChild(document.createTextNode(" · "));
-      legal.appendChild(a);
+      var li = document.createElement("li");
+      li.appendChild(a);
+      legal.appendChild(li);
     }
   });
 
