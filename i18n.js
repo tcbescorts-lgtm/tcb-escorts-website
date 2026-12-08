@@ -538,12 +538,15 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     var lang = getLang();
-    applyLanguage(lang);
+    /* English is the text already in the page. Only swap text for Spanish, so
+       English visitors (and search engines) always see the current page copy. */
+    if (lang !== "en") applyLanguage(lang);
 
     document.querySelectorAll(".lang-select").forEach(function (sel) {
       sel.value = lang;
       sel.addEventListener("change", function () {
         setLang(sel.value);
+        if (sel.value === "en") { window.location.reload(); return; }
         applyLanguage(sel.value);
       });
     });
