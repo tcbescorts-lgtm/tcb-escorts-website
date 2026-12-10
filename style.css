@@ -3402,3 +3402,45 @@ body.nav-open { overflow: hidden; }
 /* Menu links to a section land below the sticky header, not under it */
 section[id] { scroll-margin-top: 112px; }
 @media (max-width: 992px) { section[id] { scroll-margin-top: 72px; } }
+
+/* =========================================================================
+   Cookie bar: full width at the bottom of every page, one line on desktop
+   (owner, 12/10/2026). Last in the file so it wins over the older card styles.
+   ========================================================================= */
+.cookie-notice {
+  position: fixed; left: 0; right: 0; bottom: 0; top: auto;
+  z-index: 1200; max-width: none; margin: 0;
+  display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: var(--s-6);
+  padding: var(--s-4) calc(var(--s-14) + env(safe-area-inset-right, 0px)) calc(var(--s-4) + env(safe-area-inset-bottom, 0px)) calc(var(--s-6) + env(safe-area-inset-left, 0px));
+  background: var(--white); color: #3f444d;
+  border: 0; border-top: 1px solid var(--surface-line); border-radius: 0;
+  box-shadow: 0 -6px 24px rgba(17, 17, 19, 0.10);
+  font-family: var(--font-body);
+}
+.cookie-notice .cookie-text { flex: 0 1 auto; margin: 0; font-size: 0.95rem; line-height: 1.45; color: #3f444d; }
+.cookie-notice a { color: var(--red-dark); font-weight: 700; text-decoration: none; }
+.cookie-notice a:hover, .cookie-notice a:focus-visible { text-decoration: underline; }
+.cookie-notice .cookie-agree {
+  flex: 0 0 auto; min-width: 180px; min-height: 48px; padding: 0 var(--s-8);
+  background: var(--red); color: var(--white); border: 0; border-radius: var(--radius);
+  font-family: var(--font-head); font-size: 1rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  cursor: pointer; transition: background-color 0.2s var(--ease);
+}
+.cookie-notice .cookie-agree:hover { background: var(--red-dark); }
+.cookie-notice .cookie-agree.cookie-off { background: transparent; color: #3f444d; border: 2px solid #3f444d; }
+.cookie-notice .cookie-agree.cookie-off:hover { background: #3f444d; color: var(--white); }
+.cookie-notice .cookie-agree:focus-visible, .cookie-notice .cookie-close:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.cookie-notice .cookie-close {
+  position: absolute; right: calc(var(--s-3) + env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%);
+  width: 44px; height: 44px; display: grid; place-items: center;
+  background: transparent; border: 0; border-radius: var(--radius); color: #8a9099; cursor: pointer;
+}
+.cookie-notice .cookie-close:hover { color: var(--ink); background: var(--paper); }
+body.has-cookie-bar { padding-bottom: var(--cookie-bar-h, 0px); }
+body.has-cookie-bar .floating-sms { bottom: calc(var(--cookie-bar-h, 0px) + 16px); }
+@media (max-width: 768px) {
+  .cookie-notice { flex-wrap: wrap; gap: var(--s-3); justify-content: flex-start; padding: var(--s-3) calc(var(--s-12) + env(safe-area-inset-right, 0px)) calc(var(--s-3) + env(safe-area-inset-bottom, 0px)) calc(var(--s-4) + env(safe-area-inset-left, 0px)); }
+  .cookie-notice .cookie-text { flex: 1 1 100%; font-size: 0.86rem; }
+  .cookie-notice .cookie-agree { flex: 1 1 auto; min-width: 0; min-height: 44px; font-size: 0.92rem; }
+  .cookie-notice .cookie-close { top: var(--s-2); transform: none; right: calc(var(--s-1) + env(safe-area-inset-right, 0px)); }
+}
