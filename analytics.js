@@ -1,6 +1,6 @@
 /* TCB Escorts: consent-gated Google Analytics 4 (single install point).
-   - Google Analytics only loads after the visitor clicks Accept.
-   - A browser Global Privacy Control signal is treated as Decline.
+   - Google Analytics only loads after the visitor clicks "I agree" on the cookie bar.
+   - A browser Global Privacy Control signal is treated as "no": analytics stay off.
    - The Measurement ID is a public identifier (it is visible in any site's
      page source) and is not a secret. */
 (function () {
@@ -49,42 +49,67 @@
   }
   window.tcbTrack = track;
 
+  // Full-width cookie bar at the bottom of the screen (owner, 12/10/2026).
+  // "I agree" turns analytics on and is remembered. The x closes it for this visit only,
+  // with analytics off, so it shows again the next time the site is opened.
+  var CLOSED = "tcb-cookie-bar-closed";
+  function closedThisVisit() { try { return sessionStorage.getItem(CLOSED) === "1"; } catch (e) { return false; } }
+  function closeThisVisit() { try { sessionStorage.setItem(CLOSED, "1"); } catch (e) {} }
+
+  function fitBody() {
+    var b = document.querySelector(".cookie-notice");
+    if (b) {
+      document.body.classList.add("has-cookie-bar");
+      document.body.style.setProperty("--cookie-bar-h", b.offsetHeight + "px");
+    } else {
+      document.body.classList.remove("has-cookie-bar");
+      document.body.style.removeProperty("--cookie-bar-h");
+    }
+  }
+
   function hideBanner() {
     var b = document.querySelector(".cookie-notice");
     if (b) b.remove();
+    fitBody();
   }
 
   function showBanner() {
     if (document.querySelector(".cookie-notice")) return;
+    var on = read() === "granted";
     var b = document.createElement("div");
     b.className = "cookie-notice";
     b.setAttribute("role", "region");
-    b.setAttribute("aria-label", "Cookie choice");
-    // Matches the Privacy Policy and Cookie Policy: analytics load only after Accept; Decline keeps them off.
-    // Scrolling or using the page is NOT treated as consent.
+    b.setAttribute("aria-label", "Cookie notice");
+    // Google Analytics still loads only after "I agree" (see the Cookie Policy). Scrolling is not consent.
     b.innerHTML =
-      "<div class=\"cookie-text\"><strong class=\"cookie-title\">Cookies</strong>" +
-      "<p>May we use Google Analytics cookies to see how visitors use this site? They load only if you accept. See our <a href=\"" + pre + "/cookie-policy\">Cookie Policy</a> and <a href=\"" + pre + "/privacy\">Privacy Policy</a>.</p></div>" +
-      "<div class=\"cookie-actions\"><button type=\"button\" class=\"btn btn-outline btn-sm\" data-consent=\"denied\">Decline</button> " +
-      "<button type=\"button\" class=\"btn btn-primary btn-sm\" data-consent=\"granted\">Accept</button></div>";
+      "<p class=\"cookie-text\">" + (on
+        ? "Google Analytics cookies are on. You can turn them off at any time. See our "
+        : "By continuing to use the website, you will be agreeing to our ") +
+      "<a href=\"" + pre + "/privacy\">Privacy Policy</a> and <a href=\"" + pre + "/cookie-policy\">Cookie Policy</a></p>" +
+      (on
+        ? "<button type=\"button\" class=\"cookie-agree cookie-off\" data-consent=\"denied\">Turn off</button>"
+        : "<button type=\"button\" class=\"cookie-agree\" data-consent=\"granted\">I agree</button>") +
+      "<button type=\"button\" class=\"cookie-close\" aria-label=\"Close\" data-consent=\"close\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button>";
     document.body.appendChild(b);
+    fitBody();
     b.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-consent]");
       if (!btn) return;
       var v = btn.getAttribute("data-consent");
-      write(v);
-      if (v === "granted") loadAnalytics(); else disableAnalytics();
+      if (v === "granted") { write("granted"); loadAnalytics(); }
+      else if (v === "denied") { write("denied"); disableAnalytics(); closeThisVisit(); }
+      else { closeThisVisit(); }
       hideBanner();
     });
   }
+  window.addEventListener("resize", fitBody);
 
   document.addEventListener("DOMContentLoaded", function () {
     var gpc = navigator.globalPrivacyControl === true;
     var stored = read();
     if (gpc) { disableAnalytics(); }
     else if (stored === "granted") { loadAnalytics(); }
-    else if (stored === "denied") { disableAnalytics(); }
-    else { showBanner(); }
+    else { disableAnalytics(); if (!closedThisVisit()) showBanner(); }
 
     // Footer link to change the choice later
     var legal = document.querySelector(".footer-legal-links");
