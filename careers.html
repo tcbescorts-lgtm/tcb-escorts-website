@@ -86,7 +86,7 @@
           <option value="es">ES</option>
         </select>
       </div>
-      <a href="/contact#quote" class="btn btn-primary" data-i18n="cta.getQuote">Get a Quote</a>
+      <a href="/contact#quote" class="btn btn-primary" data-i18n="cta.headerQuote">Get a Quote</a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -175,6 +175,12 @@
           <input type="hidden" name="subject" value="New Pilot Car Network Application | TCB Escorts" />
           <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
 
+          <ol class="form-steps" aria-label="Application steps">
+            <li class="is-current" data-step-dot="1"><span>1</span> <b data-i18n="form.stepAbout">About you</b></li>
+            <li data-step-dot="2"><span>2</span> <b data-i18n="form.stepWork">Your experience</b></li>
+          </ol>
+
+          <div class="form-step is-current" data-step="1">
           <div class="form-row">
             <div class="field">
               <label for="c-name" data-i18n="form.fullName">Full Name</label>
@@ -191,6 +197,10 @@
             <input type="email" id="c-email" name="Email" required />
           </div>
 
+            <button type="button" class="btn btn-primary btn-block" data-step-next data-i18n="form.next">Next</button>
+          </div>
+
+          <div class="form-step" data-step="2">
           <div class="form-row">
             <div class="field">
               <label for="c-states" data-i18n="form.statesCertified">States Certified In</label>
@@ -202,16 +212,46 @@
             </div>
           </div>
 
-          <div class="field">
-            <label for="c-positions" data-i18n="form.positionsCertified">Certified Positions</label>
-            <select id="c-positions" name="Positions Certified For" required>
-              <option value="">Select an option</option>
-              <option>Lead</option>
-              <option>Chase</option>
-              <option>High Pole</option>
-              <option>Steer</option>
-              <option>Lead, Chase, High Pole &amp; Steer</option>
-            </select>
+          <fieldset class="field check-field" data-multi="Positions Certified For" data-required="true">
+            <legend class="check-legend"><span data-i18n="form.positionsCertified">Certified Positions</span> <span class="check-hint" data-i18n="form.selectAll">Select all that apply</span></legend>
+            <input type="hidden" name="Positions Certified For" value="" />
+            <div class="check-grid">
+              <label class="check-chip"><input type="checkbox" value="Lead" /><span>Lead</span></label>
+              <label class="check-chip"><input type="checkbox" value="Chase" /><span>Chase</span></label>
+              <label class="check-chip"><input type="checkbox" value="High Pole" /><span>High Pole</span></label>
+              <label class="check-chip"><input type="checkbox" value="Steer" /><span>Steer</span></label>
+              <label class="check-chip"><input type="checkbox" value="Route Survey" /><span>Route Survey</span></label>
+              <label class="check-chip"><input type="checkbox" value="3rd Car" /><span>3rd Car</span></label>
+            </div>
+            <p class="check-error" role="alert" hidden data-i18n="form.pickPosition">Pick at least one certified position.</p>
+          </fieldset>
+
+          <div class="form-row heard-row">
+            <div class="field">
+              <label for="c-heard" data-i18n="form.heardAbout">How did you hear about us?</label>
+              <select id="c-heard" name="Heard About Us" data-reveal>
+              <option value="" data-i18n="form.select">Select</option>
+              <option value="Google search" data-i18n="form.heard.google">Google search</option>
+              <option value="Facebook or a Facebook group" data-i18n="form.heard.facebook">Facebook or a Facebook group</option>
+              <option value="Instagram" data-i18n="form.heard.instagram">Instagram</option>
+              <option value="TikTok or YouTube" data-i18n="form.heard.video">TikTok or YouTube</option>
+              <option value="LinkedIn" data-i18n="form.heard.linkedin">LinkedIn</option>
+              <option value="Indeed or another job site" data-i18n="form.heard.jobsite">Indeed or another job site</option>
+              <option value="Referral" data-i18n="form.heard.referral">Referral (someone told me)</option>
+              <option value="Saw a TCB escort on the road" data-i18n="form.heard.road">Saw a TCB escort on the road</option>
+              <option value="Truck stop, flyer or event" data-i18n="form.heard.flyer">Truck stop, flyer or event</option>
+              <option value="Worked with TCB before" data-i18n="form.heard.before">Worked with TCB before</option>
+              <option value="Other" data-i18n="form.heard.other">Other</option>
+              </select>
+            </div>
+            <div class="field" data-show-for="c-heard" data-values="Referral" hidden>
+              <label for="c-referred" data-i18n="form.referredBy">Who referred you?</label>
+              <input type="text" id="c-referred" name="Referred By" maxlength="120" data-i18n-placeholder="form.referredByHint" placeholder="Name and company, if any" />
+            </div>
+            <div class="field" data-show-for="c-heard" data-values="Other" hidden>
+              <label for="c-heard-other" data-i18n="form.heardOther">Where did you hear about us?</label>
+              <input type="text" id="c-heard-other" name="Heard About Us (Other)" maxlength="120" />
+            </div>
           </div>
 
           <div class="field">
@@ -220,7 +260,11 @@
           </div>
 
           <p class="form-consent">By submitting, you agree TCB Escorts may contact you about your application. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
-          <button type="submit" class="btn btn-primary btn-block" data-i18n="form.submitApplication" data-label="Submit Application">Submit Application</button>
+          <div class="form-step-actions">
+            <button type="button" class="btn btn-outline-dark" data-step-back data-i18n="form.back">Back</button>
+            <button type="submit" class="btn btn-primary" data-i18n="form.submitApplication" data-label="Submit Application">Submit Application</button>
+          </div>
+          </div>
           <div class="form-status"></div>
         </form>
       </div>
