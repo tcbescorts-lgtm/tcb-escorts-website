@@ -148,6 +148,8 @@
       "form.statesCertified": "States Certified In",
       "form.yearsExperience": "Years of Experience",
       "form.positionsCertified": "Certified Positions",
+      "form.selectAll": "Select all that apply",
+      "form.pickPosition": "Pick at least one certified position.",
       "form.additionalDetails": "Additional Details",
       "form.submitApplication": "Submit Application"
     },
@@ -291,6 +293,8 @@
       "form.statesCertified": "Estados en los que Está Certificado",
       "form.yearsExperience": "Años de Experiencia",
       "form.positionsCertified": "Posiciones Certificadas",
+      "form.selectAll": "Seleccione todas las que apliquen",
+      "form.pickPosition": "Elija al menos una posición certificada.",
       "form.additionalDetails": "Detalles Adicionales",
       "form.submitApplication": "Enviar Solicitud"
     }

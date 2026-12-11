@@ -129,9 +129,35 @@ document.addEventListener("DOMContentLoaded", function () {
      The access key is a public identifier stored in each form's hidden
      "access_key" input (contact.html and careers.html).
   ------------------------------------------------------------------------- */
+  /* Pick-all-that-apply checkboxes (careers: Certified Positions). The ticked values are joined
+     into one hidden field ("Lead, Chase") so the email and the portal copy get a single value. */
+  function syncMulti(fs) {
+    var vals = Array.prototype.map.call(fs.querySelectorAll('input[type="checkbox"]:checked'), function (c) { return c.value; });
+    var hidden = fs.querySelector('input[type="hidden"]');
+    if (hidden) hidden.value = vals.join(", ");
+    if (vals.length) { var er = fs.querySelector(".check-error"); if (er) er.hidden = true; fs.classList.remove("has-error"); }
+    return vals.length;
+  }
+  document.querySelectorAll("fieldset[data-multi]").forEach(function (fs) {
+    fs.addEventListener("change", function () { syncMulti(fs); });
+  });
+
   document.querySelectorAll("form[data-form]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+
+      var missing = null;
+      form.querySelectorAll("fieldset[data-multi]").forEach(function (fs) {
+        if (!syncMulti(fs) && fs.getAttribute("data-required") === "true" && !missing) missing = fs;
+      });
+      if (missing) {
+        var er = missing.querySelector(".check-error");
+        if (er) er.hidden = false;
+        missing.classList.add("has-error");
+        var first = missing.querySelector('input[type="checkbox"]');
+        if (first) first.focus();
+        return;
+      }
 
       // Copy for the TCB portal (Quote requests page). Never blocks the email below.
       try {
@@ -174,6 +200,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (data.success) {
             document.dispatchEvent(new CustomEvent("tcb:form-success", { detail: { form: form.getAttribute("data-form") } }));
             form.reset();
+            form.querySelectorAll("fieldset[data-multi]").forEach(syncMulti);
             showStatus("success", "Thank you. Your request has been sent. Our dispatch team will follow up shortly.");
           } else {
             showStatus("error", "Something went wrong sending your request. Please call (601) 633-9096 or email admin@tcbescorts.com.");

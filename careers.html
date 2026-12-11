@@ -202,17 +202,17 @@
             </div>
           </div>
 
-          <div class="field">
-            <label for="c-positions" data-i18n="form.positionsCertified">Certified Positions</label>
-            <select id="c-positions" name="Positions Certified For" required>
-              <option value="">Select an option</option>
-              <option>Lead</option>
-              <option>Chase</option>
-              <option>High Pole</option>
-              <option>Steer</option>
-              <option>Lead, Chase, High Pole &amp; Steer</option>
-            </select>
-          </div>
+          <fieldset class="field check-field" data-multi="Positions Certified For" data-required="true">
+            <legend class="check-legend"><span data-i18n="form.positionsCertified">Certified Positions</span> <span class="check-hint" data-i18n="form.selectAll">Select all that apply</span></legend>
+            <input type="hidden" name="Positions Certified For" value="" />
+            <div class="check-grid">
+              <label class="check-chip"><input type="checkbox" value="Lead" /><span>Lead</span></label>
+              <label class="check-chip"><input type="checkbox" value="Chase" /><span>Chase</span></label>
+              <label class="check-chip"><input type="checkbox" value="High Pole" /><span>High Pole</span></label>
+              <label class="check-chip"><input type="checkbox" value="Steer" /><span>Steer</span></label>
+            </div>
+            <p class="check-error" role="alert" hidden data-i18n="form.pickPosition">Pick at least one certified position.</p>
+          </fieldset>
 
           <div class="field">
             <label for="c-message" data-i18n="form.additionalDetails">Additional Details</label>
