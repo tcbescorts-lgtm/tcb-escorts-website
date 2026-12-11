@@ -3476,3 +3476,21 @@ body.has-cookie-bar .floating-sms { bottom: calc(var(--cookie-bar-h, 0px) + 16px
   html[lang="es"] .main-nav a { font-size: 0.8rem; letter-spacing: 0.02em; }
 }
 @media (max-width: 640px) { .form-row.heard-row { grid-template-columns: 1fr; } }
+
+/* Careers form in two steps (owner, 12/11/2026) */
+.form-steps { display: none; }
+.is-stepped .form-steps { display: flex; gap: 10px; list-style: none; margin: 0 0 22px; padding: 0; }
+.form-steps li { flex: 1; display: flex; align-items: center; gap: 8px; padding-bottom: 10px; border-bottom: 3px solid var(--paper-border); color: var(--ink-soft); font-size: 0.85rem; }
+.form-steps li span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--paper-border); color: var(--ink); font-weight: 700; font-size: 0.78rem; }
+.form-steps li.is-current, .form-steps li.is-done { border-bottom-color: var(--red); color: var(--ink); }
+.form-steps li.is-current span, .form-steps li.is-done span { background: var(--red); color: var(--white); }
+.is-stepped .form-step:not(.is-current) { display: none; }
+.form-step [data-step-next] { margin-top: 4px; }
+.form-step-actions { display: flex; gap: 12px; }
+.form-step-actions .btn-primary { flex: 1; }
+form:not(.is-stepped) [data-step-next], form:not(.is-stepped) [data-step-back] { display: none; }
+.form-step-actions [data-step-back] { flex: 0 0 auto; }
+@media (max-width: 480px) {
+  .form-step-actions [data-step-back] { padding-left: 16px; padding-right: 16px; }
+  .form-step-actions .btn-primary { padding-left: 12px; padding-right: 12px; white-space: nowrap; letter-spacing: 0.04em; }
+}

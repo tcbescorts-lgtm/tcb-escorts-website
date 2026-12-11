@@ -175,6 +175,12 @@
           <input type="hidden" name="subject" value="New Pilot Car Network Application | TCB Escorts" />
           <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
 
+          <ol class="form-steps" aria-label="Application steps">
+            <li class="is-current" data-step-dot="1"><span>1</span> <b data-i18n="form.stepAbout">About you</b></li>
+            <li data-step-dot="2"><span>2</span> <b data-i18n="form.stepWork">Your experience</b></li>
+          </ol>
+
+          <div class="form-step is-current" data-step="1">
           <div class="form-row">
             <div class="field">
               <label for="c-name" data-i18n="form.fullName">Full Name</label>
@@ -191,6 +197,10 @@
             <input type="email" id="c-email" name="Email" required />
           </div>
 
+            <button type="button" class="btn btn-primary btn-block" data-step-next data-i18n="form.next">Next</button>
+          </div>
+
+          <div class="form-step" data-step="2">
           <div class="form-row">
             <div class="field">
               <label for="c-states" data-i18n="form.statesCertified">States Certified In</label>
@@ -250,7 +260,11 @@
           </div>
 
           <p class="form-consent">By submitting, you agree TCB Escorts may contact you about your application. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</p>
-          <button type="submit" class="btn btn-primary btn-block" data-i18n="form.submitApplication" data-label="Submit Application">Submit Application</button>
+          <div class="form-step-actions">
+            <button type="button" class="btn btn-outline-dark" data-step-back data-i18n="form.back">Back</button>
+            <button type="submit" class="btn btn-primary" data-i18n="form.submitApplication" data-label="Submit Application">Submit Application</button>
+          </div>
+          </div>
           <div class="form-status"></div>
         </form>
       </div>

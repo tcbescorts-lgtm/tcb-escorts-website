@@ -160,6 +160,32 @@ document.addEventListener("DOMContentLoaded", function () {
     syncReveal(sel);
   });
 
+  /* Careers form in two short steps (About you, then Your experience). Without JavaScript both
+     steps show as one form. Next checks the first step's boxes before moving on. */
+  function showStep(form, n) {
+    form.querySelectorAll(".form-step").forEach(function (st) { st.classList.toggle("is-current", st.getAttribute("data-step") === String(n)); });
+    form.querySelectorAll("[data-step-dot]").forEach(function (d) {
+      var k = +d.getAttribute("data-step-dot");
+      d.classList.toggle("is-current", k === n);
+      d.classList.toggle("is-done", k < n);
+    });
+  }
+  document.querySelectorAll("form[data-form]").forEach(function (form) {
+    if (!form.querySelector(".form-step")) return;
+    form.classList.add("is-stepped");
+    var next = form.querySelector("[data-step-next]");
+    var back = form.querySelector("[data-step-back]");
+    if (next) next.addEventListener("click", function () {
+      var bad = Array.prototype.filter.call(form.querySelectorAll('[data-step="1"] input, [data-step="1"] select, [data-step="1"] textarea'), function (el) { return !el.checkValidity(); });
+      if (bad.length) { bad[0].reportValidity(); return; }
+      showStep(form, 2);
+      var first = form.querySelector('[data-step="2"] input:not([type=hidden]), [data-step="2"] select');
+      form.scrollIntoView({ block: "start", behavior: "smooth" });
+      if (first) first.focus({ preventScroll: true });
+    });
+    if (back) back.addEventListener("click", function () { showStep(form, 1); });
+  });
+
   document.querySelectorAll("form[data-form]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -220,6 +246,7 @@ document.addEventListener("DOMContentLoaded", function () {
             form.reset();
             form.querySelectorAll("fieldset[data-multi]").forEach(syncMulti);
             form.querySelectorAll("select[data-reveal]").forEach(syncReveal);
+            if (form.classList.contains("is-stepped")) showStep(form, 1);
             showStatus("success", "Thank you. Your request has been sent. Our dispatch team will follow up shortly.");
           } else {
             showStatus("error", "Something went wrong sending your request. Please call (601) 633-9096 or email admin@tcbescorts.com.");

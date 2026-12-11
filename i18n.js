@@ -167,6 +167,10 @@
       "form.referredBy": "Who referred you?",
       "form.referredByHint": "Name and company, if any",
       "form.heardOther": "Where did you hear about us?",
+      "form.stepAbout": "About you",
+      "form.stepWork": "Your experience",
+      "form.next": "Next",
+      "form.back": "Back",
       "form.additionalDetails": "Additional Details",
       "form.submitApplication": "Submit Application"
     },
@@ -329,6 +333,10 @@
       "form.referredBy": "¿Quién lo recomendó?",
       "form.referredByHint": "Nombre y empresa, si aplica",
       "form.heardOther": "¿Dónde se enteró de nosotros?",
+      "form.stepAbout": "Sobre usted",
+      "form.stepWork": "Su experiencia",
+      "form.next": "Siguiente",
+      "form.back": "Atrás",
       "form.additionalDetails": "Detalles Adicionales",
       "form.submitApplication": "Enviar Solicitud"
     }
