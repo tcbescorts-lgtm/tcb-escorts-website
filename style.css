@@ -3449,7 +3449,7 @@ body.has-cookie-bar .floating-sms { bottom: calc(var(--cookie-bar-h, 0px) + 16px
 .check-field { border: 0; padding: 0; margin: 0 0 var(--s-4); min-width: 0; }
 .check-legend { display: block; padding: 0; margin-bottom: 7px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink); }
 .check-hint { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--ink-soft); margin-left: 4px; }
-.check-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); }
+.check-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); }
 .check-field .check-chip { position: relative; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; margin: 0; cursor: pointer;
   border: 1px solid var(--paper-border); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink);
   font-size: 0.95rem; font-weight: 600; text-transform: none; letter-spacing: 0; white-space: normal; overflow: visible; text-overflow: clip; transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease); }
@@ -3469,3 +3469,10 @@ body.has-cookie-bar .floating-sms { bottom: calc(var(--cookie-bar-h, 0px) + 16px
   .site-header .brand-text strong { font-size: 1rem; letter-spacing: 0.04em; }
   .header-cta .btn-primary { padding-left: 16px; padding-right: 16px; }
 }
+
+/* Spanish menu words are longer: a little tighter at laptop widths so the header never runs off the screen (owner, 12/11/2026) */
+@media (min-width: 993px) and (max-width: 1500px) {
+  html[lang="es"] .main-nav { gap: clamp(8px, 0.8vw, 14px); }
+  html[lang="es"] .main-nav a { font-size: 0.8rem; letter-spacing: 0.02em; }
+}
+@media (max-width: 640px) { .form-row.heard-row { grid-template-columns: 1fr; } }

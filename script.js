@@ -142,6 +142,24 @@ document.addEventListener("DOMContentLoaded", function () {
     fs.addEventListener("change", function () { syncMulti(fs); });
   });
 
+  /* A follow-up box shown only for some answers (careers: Referral asks who, Other asks where).
+     All optional. Hidden boxes are emptied and switched off, so they never send a stale answer. */
+  function syncReveal(sel) {
+    if (!sel.id) return;
+    document.querySelectorAll('[data-show-for="' + sel.id + '"]').forEach(function (box) {
+      var on = (box.getAttribute("data-values") || "").split("|").indexOf(sel.value) !== -1;
+      box.hidden = !on;
+      box.querySelectorAll("input, textarea, select").forEach(function (el) {
+        el.disabled = !on;
+        if (!on) el.value = "";
+      });
+    });
+  }
+  document.querySelectorAll("select[data-reveal]").forEach(function (sel) {
+    sel.addEventListener("change", function () { syncReveal(sel); });
+    syncReveal(sel);
+  });
+
   document.querySelectorAll("form[data-form]").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -201,6 +219,7 @@ document.addEventListener("DOMContentLoaded", function () {
             document.dispatchEvent(new CustomEvent("tcb:form-success", { detail: { form: form.getAttribute("data-form") } }));
             form.reset();
             form.querySelectorAll("fieldset[data-multi]").forEach(syncMulti);
+            form.querySelectorAll("select[data-reveal]").forEach(syncReveal);
             showStatus("success", "Thank you. Your request has been sent. Our dispatch team will follow up shortly.");
           } else {
             showStatus("error", "Something went wrong sending your request. Please call (601) 633-9096 or email admin@tcbescorts.com.");
